@@ -68,6 +68,7 @@ bắt được lỗi nào thì xoá (luật ở `DEVELOP.md`, mục Thêm luật
 - [ ] Bảng có bị bọc vào card không?
 - [ ] **Bảng**: rê chuột lên một dòng, nền hover có trùng màu nền trang không? Phải `--surface-hover` (`I10`). Cột trạng thái là badge màu (`M7`)? Từ 3 hành động hoặc có xoá thì đã gom vào nút ba chấm chưa (`I11`)? Tab trạng thái là ô nền `--surface-hover` viền mảnh, không chip đen?
 - [ ] Bo góc có nằm trong bốn bậc không, và có bo nhầm link chữ không nền không?
+- [ ] **Trang trí không mang nghĩa**: nền lưới, chấm, sọc; vạch màu dày một bên card; viền màu dày, bóng cứng lệch (`F27`); chấm nhấp nháy, dải chạy ngang (`F28`); nhãn in hoa hay chip trên tiêu đề, câu in hoa (`T31`); từ quảng cáo rỗng, câu đối kiểu khẩu hiệu (`T32`)? Probe mục "TRANG TRÍ KHÔNG MANG NGHĨA", câu chữ thì tự đọc lại.
 
 ### Nút và trạng thái
 

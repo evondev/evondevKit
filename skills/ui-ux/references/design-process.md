@@ -30,7 +30,7 @@ trả lời `dựng luôn`."* (tiếng Anh: *"Reply `just build it` to skip the 
 | Bước | Ra cái gì | Cổng |
 | --- | --- | --- |
 | `U1` Brief | Một khối ngắn: sản phẩm, người dùng, việc chính, nền tảng | Gộp với `U2`, **cổng 1** |
-| `U2` Việc chính của từng màn | Bảng: đến để làm gì, so sánh bằng gì, hành động cuối, quy ước loại sản phẩm | **Cổng 1**: người dùng sửa hoặc trả lời `ok` |
+| `U2` Việc chính của từng màn | Bảng: đến để làm gì, so sánh bằng gì, hành động cuối, quy ước loại sản phẩm. Màn đã có UI: thêm bảng Lỗi hiện tại và trang lỗi có ảnh | **Cổng 1**: người dùng sửa hoặc trả lời `ok` |
 | `U3` Wireframe | 2–3 phương án bố cục khác nhau thật, nội dung thật, có ảnh; một thanh công cụ: phương án, gọn chữ, bỏ lặp, màu, desktop / mobile, trạng thái, khung lý do; tự rà đủ như lối rà trước khi gửi | **Cổng 2**: người dùng chọn |
 | `U4` Dựng thật | Code theo phương án đã chọn, probe tới khi danh sách `P` trống | Như cổng 3 của `checklist.md` |
 
@@ -76,8 +76,36 @@ Mỗi màn trong phạm vi một dòng:
   Lần sau. `U3` vẽ cả màn lần đầu chưa có dữ liệu (`O1`), `U4` dựng thêm trạng thái vừa xong
   của hành động chính (`O3`).
 
-Gửi `U1` và `U2` trong **một** tin, kết bằng *"Đúng thì trả lời `ok`, sai dòng nào thì sửa
-dòng đó."* Dừng chờ.
+### Màn đã có UI: soi lỗi đang có trước khi vẽ ⚑
+
+Màn trong phạm vi **đã có trên app** (route có trong repo, app đang chạy, hay người dùng gửi ảnh
+màn đó) thì trước khi gửi cổng 1, soi màn cũ đang làm người dùng vấp ở đâu. Wireframe vẽ ra để
+sửa đúng những chỗ đó. Thiếu bước này thì phương án thành "vẽ lại cho đẹp", không gắn với vấn đề
+nào, và người duyệt không có gì để chấm phương án hơn kém. Sản phẩm mới, màn chưa có thì bỏ qua.
+
+- **Nguồn ảnh như `V2`** (`review.md`): app chạy thì chụp bằng probe `--quick` ở 1280 và 375 (app
+  điện thoại thêm `--mobile`); người dùng gửi ảnh thì ảnh của họ thắng. Không chạy được, không có
+  ảnh thì ghi một dòng rồi soi bằng code của route, không đoán hình.
+- **Soi theo việc chính trước, lỗi đo được sau.** Mỗi màn đi đúng một lượt việc chính ở bảng trên
+  (đến để làm gì, so sánh bằng gì, hành động cuối) và ghi chỗ vấp: thứ dùng để chọn bị giấu hay
+  đứng sau, phải mở từng mục mới so được, nút chính nằm dưới màn đầu ở 375, bước thừa, trạng thái
+  thiếu (rỗng, lỗi, đang tải), chữ không nói được việc (`N6`). Rồi thêm lỗi probe xếp Hỏng
+  (bảng hạng mục probe trong `review.md`), mỗi lỗi một dòng, không chép cả báo cáo.
+- **Bảng Lỗi hiện tại**, tối đa tám dòng đánh số, nặng xếp trước. Cột: `#`, Màn, Người dùng vấp ở
+  đâu (một câu nói bằng việc), Thấy ở (khổ, ảnh), Nguồn (*đi việc chính*, *probe*, *người dùng
+  nói*). **Không có cột Sửa**: cách sửa là việc của wireframe. Lỗi dáng bản dựng sẽ tự sửa theo
+  luật (vòng focus, thanh cuộn, control gốc, `F27`) không chiếm dòng; gộp một dòng cuối bảng
+  *"Lỗi dáng: N chỗ, bản dựng tự sửa"*.
+- **Trang lỗi** `$TMPDIR/evon-design/loi-hien-tai.html`: mỗi dòng bảng một khối, số và câu lỗi làm
+  tiêu đề, ảnh chụp có khoanh đúng chỗ lỗi (chèn `outline` đỏ bằng `page.addStyleTag` trước khi
+  chụp), chú thích một dòng. Server tĩnh, link bấm được và thử link trước khi gửi như `V5`. Môi
+  trường có công cụ đăng trang thì đăng thêm, link local vẫn gửi.
+- **Lối dựng luôn** (đầu file): vẫn soi, không gửi, không dừng; bảng đi vào tin giao làm khung
+  cho phần trước và sau.
+
+Gửi `U1`, `U2` và bảng Lỗi hiện tại (nếu có, kèm link trang lỗi) trong **một** tin, kết bằng
+*"Đúng thì trả lời `ok`, sai hay thiếu dòng nào thì sửa dòng đó."* Dừng chờ. Lỗi người dùng gạch
+đi thì wireframe không phải sửa.
 
 ## U3. Wireframe: 2–3 phương án khác nhau thật ⚑
 
@@ -190,7 +218,9 @@ không mở. Lối dựng luôn không đọc cả file: màu nhấn và bộ m�
   câu này là skill chưa làm xong việc.
 - **Lúc giao** nói bằng ngôn ngữ trải nghiệm, không bằng class: việc chính giờ làm trong mấy
   bước, thấy ngay ở khổ nào; ảnh trước và sau ở 1280 và 375, là link bấm được và một trang
-  `so-sanh.html` như `V5` trong `review.md` (cả ảnh của mục "Còn thấy"); danh sách thứ cần bạn nối logic
+  `so-sanh.html` như `V5` trong `review.md` (cả ảnh của mục "Còn thấy"). Có bảng Lỗi hiện tại
+  (`U2`) thì `so-sanh.html` đi theo đúng số lỗi, mỗi lỗi một khối trước và sau, lỗi chưa sửa ghi
+  vì sao; danh sách thứ cần bạn nối logic
   hay thêm dữ liệu. Cuối tin một dòng **Muốn chỉnh thì nhắn** với 3–4 câu ngắn chọn theo bản vừa
   dựng, như khung lý do của `U3` (*"Thêm màu ở header"*, *"Tiêu đề đậm hơn"*, *"Thoáng hơn"*,
   *"Đổi font"*). Người dùng thường chỉ thấy "chưa đã" mà không gọi được tên.

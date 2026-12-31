@@ -73,6 +73,9 @@ không mở file này.
   có X"* ở dòng đánh đổi.
 - Mỗi phương án ghi **ba dòng**: việc chính giờ thấy ở đâu, đổi gì so với bản cũ, đánh đổi.
   Ba dòng đó cũng là nội dung khung lý do trên trang wireframe (dưới), hai chỗ cùng một chữ.
+  Có bảng Lỗi hiện tại (`U2`) thì dòng "đổi gì" ghi số lỗi phương án sửa và lỗi nào chưa
+  (*"sửa 1, 2, 4; 3 cần dữ liệu đánh giá"*). Phương án khuyên dùng là phương án sửa nhiều lỗi
+  nặng nhất mà không đẻ chỗ vấp mới.
   Phương án cần dữ liệu hay logic chưa có (khoảng cách, chế độ xem mới) thì ghi rõ
   *"cần dữ liệu X, logic do bạn nối"* (`N10`).
 - **Tính cả khung app vào bề ngang.** App đã có sidebar điều hướng mà phương án thêm một cột

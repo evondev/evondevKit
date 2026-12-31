@@ -270,7 +270,7 @@ tiếng gì mà không chốt từ gì thì màn mới vẫn lệch: code gọi 
 Nguồn nào thắng, từ trên xuống: lời người dùng dặn trong lượt này và `DESIGN.md` (`D10`), file
 i18n hay bảng thuật ngữ của dự án, màn cùng luồng, phần còn lại của app.
 
-- **Theo cách dự án gọi, không theo lỗi của dự án.** Sai chính tả, câu sáo, câu lỗi
+- **Theo cách dự án gọi, không theo lỗi của dự án.** Sai chính tả, câu sáo (`T32`), câu lỗi
   chung chung (`T33`) thì không chép sang màn mới. Màn cũ để nguyên nếu đề không bảo sửa.
 - **Một thứ hai tên** ("Đơn hàng" ở 8 chỗ, "Order" ở 2): theo tên nhiều hơn; ngang nhau thì theo
   màn cùng luồng. Không hỏi, lúc giao báo một dòng chỗ còn lệch.
@@ -394,6 +394,43 @@ Chữ tiếng Việt có dấu chồng hai tầng (`ệ`, `ở`, `ữ`): dòng 2
 làm dấu dòng dưới chạm sát chân chữ dòng trên, đoạn đọc ra đặc. Chữ một dòng trong nút, ô nhập, dòng bảng, mục menu, badge giữ dòng
 mặc định: ở đó chiều cao do control quyết, tăng dòng là nút phình. Khoảng giữa tiêu đề
 và đoạn mô tả ngay dưới là `mt-2` (8px), không `mt-1`.
+
+---
+
+## Chữ trang trí và câu sáo
+
+**T31. Không nhãn trang trí quanh tiêu đề; IN HOA chỉ cho nhãn ngắn** ⚑.
+
+- **Nhãn nhỏ trên tiêu đề** ("TÍNH NĂNG" trên "Những gì bạn có"), **chip trên tiêu đề trang**
+  ("Mới ra mắt"), **số "01", "02" cạnh tiêu đề phần**: thêm một dòng phải đọc, thường lặp lại
+  tiêu đề, và là dấu quen của giao diện AI dựng. Bỏ, hoặc đưa chữ có ích vào tiêu đề hay dòng mô tả.
+  Giữ khi nó nói điều tiêu đề không nói: đường dẫn (`components/breadcrumb.md`), "Bước 2 trên 4"
+  của form nhiều bước, nhãn nhóm sidebar.
+- **Số thứ tự chỉ khi có trình tự thật**: bước phải làm theo thứ tự, thứ hạng.
+- **IN HOA chỉ cho nhãn ngắn tới ba từ**: nhãn nhóm sidebar (`layouts/app/shell.md`), nhãn trên số
+  của bộ Editorial (`styles.md`). Câu, đoạn, nút không in hoa: in hoa xoá hình dáng chữ nên đọc
+  chậm, và dấu tiếng Việt dồn lên cao. Khoảng chữ rộng (`tracking-wide`) chỉ đi với nhãn in hoa
+  ngắn đó; chữ thân giữ khoảng mặc định.
+
+Nối dài `T21`. Probe mục "TRANG TRÍ KHÔNG MANG NGHĨA" bắt nhãn in hoa trên tiêu đề và chữ in hoa
+dài; nhãn thường trên tiêu đề thì soát bằng mắt.
+
+**T32. Chữ nói việc, không nói khẩu hiệu** ⚑. Áp cho mọi chữ trên UI: trang rỗng, onboarding, bảng
+giá, banner, mô tả gói, ở mọi thứ tiếng.
+
+- **Không từ quảng cáo rỗng**: "mạnh mẽ", "liền mạch", "toàn diện", "đột phá", "vượt trội", "nâng
+  tầm", "thông minh" đứng trơ; "powerful", "seamless", "world-class", "supercharge",
+  "next-generation". Thay bằng việc người dùng làm được và thứ gì nhanh hơn, ít hơn: "Xuất báo cáo
+  tháng trong một lần bấm", không "Báo cáo mạnh mẽ, liền mạch".
+- **Không câu đối kiểu khẩu hiệu**: "Không chỉ là công cụ. Mà là người đồng hành.", "Not a feature.
+  A platform.". Điểm khác quan trọng thì nói thẳng nó khác ở đâu.
+- **Không gạt đi bằng một cái nhãn** ("làm màu", "diễn", "theater"): nói cái gì không hiệu quả,
+  vì sao.
+- **Một chữ một chỗ trong một khối**: "Sẵn sàng" ở badge thì không lặp ở tiêu đề và nút của cùng
+  card (cùng họ `T20`, `T22`).
+
+Probe không đo được: đọc lại mọi câu trước khi giao, câu nào bỏ được mà người dùng không mất thông
+tin gì là câu sáo.
 
 ---
 

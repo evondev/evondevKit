@@ -180,6 +180,10 @@ phải (`group-hover:translate-x-0.5` trên icon) thì được, nó không ph�
 **F23. Không hiệu ứng xuất hiện cho nội dung tĩnh.** Không fade-in cả trang,
 không cho biểu đồ tự vẽ, cột tự mọc, số tự đếm lên.
 
+Phong cách nào cho phép hiệu ứng vào (màn điện thoại, `mobile/motion.md`) thì nội dung **hiện sẵn**
+khi hiệu ứng không chạy: hiệu ứng CSS `@keyframes` với `from`, không để class `opacity-0` chờ
+script gỡ. Script lỗi hay tới muộn thì cả trang trắng.
+
 **F24. Không `transition-all`** trừ đúng một chỗ: card hover. Còn lại là
 `transition-colors`.
 
@@ -265,3 +269,41 @@ công cụ ngay dưới nó.
 Rà trước khi giao: mỗi phần tử có `border` mà anh em kề nó cũng có `border` và giữa
 hai đứa không có `gap` là chỗ nghi. Phóng 200% chỗ giáp ranh: vạch nào dày hơn viền
 khung là dính.
+
+---
+
+## Trang trí
+
+**F27. Không hoa văn, vạch, viền, bóng chỉ để trang trí** ⚑. Bốn thứ dưới đây thêm nét mà không giúp
+người dùng làm việc, và là dấu quen của giao diện AI dựng:
+
+- **Nền hoa văn**: lưới kẻ, chấm, sọc (`repeating-linear-gradient`, `bg-size-[24px_24px]`, ảnh SVG
+  lưới) trên nền trang, section, card. Lưới chỉ có ở chỗ người dùng cần đo, đặt, căn: canvas vẽ,
+  lưới giờ của lịch, bản đồ.
+- **Vạch màu dày một bên card** (`border-l-4 border-primary` trên card bo góc): card đọc thành một
+  thông báo. Vạch một bên chỉ để báo trạng thái: mục đang diễn ra (`styles.md`), mục đang chọn ở
+  cột điều hướng không bo góc (`rules-state.md`). Thông báo thật dùng `components/banner.md`.
+- **Viền màu dày quanh khối bo góc** (`border-2 border-primary` cho card "nổi bật"): viền tranh với
+  nội dung. Muốn một mục nổi hơn nhóm thì một dấu hiệu theo `F6`. Viền, vòng màu chỉ cho lựa chọn
+  đang chọn (`components/choice-controls.md`).
+- **Bóng cứng lệch** (`shadow-[4px_4px_0_#000]`, bóng không nhoè lệch từ 3px): kiểu neobrutal mà
+  công cụ AI hay tự chọn. Bóng theo `M15`.
+
+Không thay luật nào, nối dài `M13`, `M15`, `F20`, `F21`. Gu flat: bộ mặt điện thoại có khối riêng
+cho mép dày, bóng cứng (Playful, `mobile/faces.md`) thì theo khối đó. Probe mục "TRANG TRÍ KHÔNG
+MANG NGHĨA".
+
+**F28. Không chuyển động lặp cho thứ đang đứng yên** ⚑. Chuyển động lặp mãi (`animate-ping`,
+`animate-pulse`, `animate-bounce`, `infinite`) kéo mắt liên tục, nên chỉ dùng khi **đang có việc
+chạy**: khung chờ và thanh tải (`components/loading.md`), spinner, sóng âm lúc mic đang thu, chấm
+"đang ghi" lúc đang ghi thật. Còn lại đứng yên:
+
+- Chấm trạng thái "Đang hoạt động", "Online", "Hệ thống ổn": chấm tĩnh cạnh chữ (`N4`).
+- Con trỏ nhấp nháy sau chữ tĩnh (tiêu đề giả terminal): bỏ. Con trỏ chỉ ở ô nhập, và ở câu trả
+  lời đang chạy chữ (`components/chat.md`, con trỏ tĩnh).
+- Dải logo, dải chữ tự chạy ngang: không. Nhiều mục quá một hàng thì hàng cuộn ngang để người dùng
+  tự vuốt.
+- Nảy, lố đích khi mở: không (`layouts/overlay.md`, "Không nảy, không lố").
+
+Lặp được thì luôn kèm `motion-reduce:animate-none`. Cùng họ `F22`, `F23`; không phong cách nào đè.
+Probe mục "TRANG TRÍ KHÔNG MANG NGHĨA".

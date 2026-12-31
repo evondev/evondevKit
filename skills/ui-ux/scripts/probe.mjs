@@ -4041,6 +4041,7 @@ async function probeWidth(browser, options, width) {
   const darkModeProblems = [...darkModeProblemSet];
   const heavyDecorativeBorders = options.isDark ? [] : await page.evaluate(findHeavyDecorativeBorders);
   const heavyCardDividers = options.isDark ? [] : await page.evaluate(findHeavyCardDividers);
+  const decorativeSlop = await page.evaluate(findDecorativeSlop);
   const scrollbarStyles = await page.evaluate(findScrollbarStyles);
   const heavyNavLinks = await page.evaluate(findHeavyNavLinks);
   const staticHoverBlocks = isMobile ? [] : await page.evaluate(findStaticHoverBlocks);
@@ -4087,6 +4088,7 @@ async function probeWidth(browser, options, width) {
     lostTriggerIcons: popupLayers.lostTriggerIcons,
     heavyDecorativeBorders,
     heavyCardDividers,
+    decorativeSlop,
     scrollbarStyles,
     heavyNavLinks,
     staticHoverBlocks,
@@ -4145,6 +4147,152 @@ function findHeavyDecorativeBorders() {
   }
 
   return [...findings.values()];
+}
+
+// Trang trí không mang nghĩa (F27, F28, T31): nền hoa văn, vạch màu dày một bên, viền màu dày quanh khối bo góc,
+// bóng cứng lệch, chuyển động lặp cho thứ đứng yên, nhãn in hoa trên tiêu đề, chữ in hoa dài. Trong khung `.device`
+// bỏ phần mép dày và bóng cứng: bộ mặt Playful dùng chúng có chủ ý (mobile/faces.md).
+function findDecorativeSlop() {
+  const maxPerKind = 3;
+  const findingsByKind = new Map();
+  const addFinding = (kind, text) => {
+    const list = findingsByKind.get(kind) || [];
+    if (list.length >= maxPerKind || list.includes(text)) return;
+    list.push(text);
+    findingsByKind.set(kind, list);
+  };
+  const describeElement = (element) => {
+    const className = String(element.getAttribute("class") || "").trim().split(/\s+/).slice(0, 4).join(".");
+    const text = (element.textContent || "").trim().replace(/\s+/g, " ").slice(0, 30);
+
+    return `${element.tagName.toLowerCase()}${className ? `.${className}` : ""} "${text}"`;
+  };
+  const canvas = document.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  const readColor = (cssColor) => {
+    context.clearRect(0, 0, 1, 1);
+    context.fillStyle = "rgba(0,0,0,0)";
+    context.fillStyle = cssColor;
+    context.fillRect(0, 0, 1, 1);
+    const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+
+    return { red, green, blue, alpha };
+  };
+  // Màu có sắc rõ (không phải xám) và không quá nhạt: đúng kiểu vạch, viền "màu nhấn".
+  const isStrongHue = (cssColor) => {
+    const { red, green, blue, alpha } = readColor(cssColor);
+    if (alpha < 128) return false;
+
+    return Math.max(red, green, blue) - Math.min(red, green, blue) > 40 && Math.min(red, green, blue) < 200;
+  };
+  const isStateCarrier = (element) =>
+    element.matches("[aria-selected='true'], [aria-checked='true'], [aria-current], [aria-pressed='true'], [data-state='checked'], [data-state='active'], [data-state='on'], [role='alert'], [role='status']") ||
+    Boolean(element.querySelector("input:checked"));
+  const isSkipped = (element) => Boolean(element.closest(".wf-bar, .wf-reason, [data-wf-reason], .wf-screens, [data-demo-state]"));
+  const animationNamePattern = /ping|pulse|bounce|blink|caret|cursor|marquee|scroll|ticker|float|glow|wiggle|shake/i;
+
+  for (const element of document.querySelectorAll("body *")) {
+    if (isSkipped(element)) continue;
+    const style = getComputedStyle(element);
+    if (style.display === "none" || style.visibility === "hidden") continue;
+    const rect = element.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) continue;
+    const isInDevice = Boolean(element.closest(".device"));
+
+    // Nền hoa văn: gradient lặp, hay gradient lát ô nhỏ (lưới, chấm, sọc) trên khối lớn.
+    if (rect.width >= 200 && rect.height >= 120 && style.backgroundImage.includes("gradient(")) {
+      const tileSizes = style.backgroundSize.split(",").map((size) => size.trim().split(/\s+/).map((part) => parseFloat(part)));
+      const hasSmallTile = tileSizes.some((sizes) => sizes.every((size) => Number.isFinite(size) && size > 0 && size <= 80));
+      if (style.backgroundImage.includes("repeating-") || hasSmallTile) addFinding("pattern", describeElement(element));
+    }
+
+    const borderWidths = {
+      top: parseFloat(style.borderTopWidth),
+      right: parseFloat(style.borderRightWidth),
+      bottom: parseFloat(style.borderBottomWidth),
+      left: parseFloat(style.borderLeftWidth),
+    };
+    const isCardSized = rect.width >= 120 && rect.height >= 40;
+
+    // Vạch màu dày một bên: trái hoặc phải từ 3px, các cạnh khác tối đa 1px.
+    if (isCardSized && !isStateCarrier(element)) {
+      for (const side of ["left", "right"]) {
+        const otherSides = Object.entries(borderWidths).filter(([name]) => name !== side).map(([, width]) => width);
+        const sideStyle = side === "left" ? style.borderLeftStyle : style.borderRightStyle;
+        const sideColor = side === "left" ? style.borderLeftColor : style.borderRightColor;
+        if (borderWidths[side] >= 3 && sideStyle !== "none" && otherSides.every((width) => width <= 1) && isStrongHue(sideColor)) {
+          addFinding("sideStripe", `${borderWidths[side]}px ${side === "left" ? "trái" : "phải"} ${sideColor}: ${describeElement(element)}`);
+        }
+      }
+    }
+
+    // Viền màu dày quanh khối bo góc, ngoài trạng thái đang chọn.
+    const allSidesThick = Object.values(borderWidths).every((width) => width >= 2);
+    if (!isInDevice && allSidesThick && rect.width >= 120 && rect.height >= 60 && parseFloat(style.borderTopLeftRadius) >= 8 &&
+      style.borderTopStyle === "solid" && isStrongHue(style.borderTopColor) && !isStateCarrier(element) &&
+      !element.matches("input, textarea, select, button, a, [role='button']")) {
+      addFinding("thickBorder", `${borderWidths.top}px ${style.borderTopColor}: ${describeElement(element)}`);
+    }
+
+    // Bóng cứng lệch: một lớp bóng không inset, không nhoè, lệch từ 3px.
+    if (!isInDevice && style.boxShadow !== "none") {
+      const shadowLayers = style.boxShadow.split(/,(?![^(]*\))/);
+      for (const layer of shadowLayers) {
+        if (layer.includes("inset")) continue;
+        const lengths = (layer.replace(/(rgba?|hsla?|oklch|lab|color)\([^)]*\)/g, "").match(/-?\d+(\.\d+)?px/g) || []).map((length) => parseFloat(length));
+        const [offsetX = 0, offsetY = 0, blur = 0] = lengths;
+        const colorMatch = layer.match(/(rgba?|hsla?|oklch|lab|color)\([^)]*\)/);
+        const isVisibleColor = colorMatch ? readColor(colorMatch[0]).alpha >= 77 : true;
+        if (blur === 0 && Math.abs(offsetX) + Math.abs(offsetY) >= 3 && isVisibleColor) {
+          addFinding("hardShadow", `${layer.trim()}: ${describeElement(element)}`);
+          break;
+        }
+      }
+    }
+
+    // Chuyển động lặp cho thứ đứng yên: tên kiểu chấm nhấp nháy, nảy, chạy chữ; hay khối rộng chạy ngang mãi.
+    if (style.animationName !== "none" && style.animationIterationCount.includes("infinite") && !element.closest("[aria-busy='true'], [role='progressbar']")) {
+      const isWideTrack = rect.width >= window.innerWidth * 0.6;
+      if (animationNamePattern.test(style.animationName) || (isWideTrack && !/spin|progress/i.test(style.animationName))) {
+        addFinding("loopMotion", `animation ${style.animationName}: ${describeElement(element)}`);
+      }
+    }
+
+    // Chữ in hoa dài: câu, đoạn, nút in hoa (từ 5 từ hoặc 30 ký tự).
+    const ownText = [...element.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.data).join(" ").trim().replace(/\s+/g, " ");
+    if (style.textTransform === "uppercase" && (ownText.length > 30 || ownText.split(" ").length >= 5)) {
+      addFinding("longUppercase", `"${ownText.slice(0, 40)}": ${describeElement(element)}`);
+    }
+  }
+
+  // Nhãn in hoa, khoảng chữ rộng hay chip nhỏ ngay trên h1, h2 (kicker, eyebrow).
+  for (const heading of document.querySelectorAll("h1, h2")) {
+    if (isSkipped(heading)) continue;
+    const label = heading.previousElementSibling;
+    if (!label || label.closest("nav, ol, [aria-label*='breadcrumb' i]") || label.querySelector("a, button")) continue;
+    const labelStyle = getComputedStyle(label);
+    const labelText = (label.textContent || "").trim().replace(/\s+/g, " ");
+    const fontSize = parseFloat(labelStyle.fontSize);
+    if (!labelText || labelText.length > 32 || fontSize > 13 || labelStyle.display === "none") continue;
+    const isUppercase = labelStyle.textTransform === "uppercase" || (labelText === labelText.toLocaleUpperCase("vi") && /\p{L}{3}/u.test(labelText));
+    const isWideTracking = parseFloat(labelStyle.letterSpacing) >= fontSize * 0.05;
+    const isPill = parseFloat(labelStyle.borderTopLeftRadius) >= 9 && readColor(labelStyle.backgroundColor).alpha > 0;
+    if (isUppercase || isWideTracking || isPill) addFinding("kicker", `"${labelText}" trên "${(heading.textContent || "").trim().slice(0, 30)}"`);
+  }
+
+  const kindLabels = {
+    pattern: "nền hoa văn (lưới, chấm, sọc), F27",
+    sideStripe: "vạch màu dày một bên khối không mang trạng thái, F27",
+    thickBorder: "viền màu dày quanh khối bo góc, F27",
+    hardShadow: "bóng cứng lệch không nhoè, F27",
+    loopMotion: "chuyển động lặp cho thứ đứng yên, F28",
+    longUppercase: "chữ in hoa dài (câu, đoạn, nút), T31",
+    kicker: "nhãn in hoa, chip trên tiêu đề, T31",
+  };
+
+  return [...findingsByKind.entries()].flatMap(([kind, list]) => list.map((text) => `${kindLabels[kind]}: ${text}`));
 }
 
 // Đường chia LẶP LẠI trong card đậm hơn `--border` (M14): `divide-y divide-border-strong`, vạch giữa các ô số
@@ -5131,6 +5279,10 @@ function formatReport(results) {
     if (result.heavyCardDividers?.length > 0) {
       problems.push(`ĐƯỜNG CHIA TRONG CARD ĐẬM (${result.heavyCardDividers.length} chỗ, đường chia lặp lại trong card là --border, không --border-strong, M14):`);
       for (const item of result.heavyCardDividers) problems.push(`  ${item}`);
+    }
+    if (result.decorativeSlop?.length > 0) {
+      problems.push(`TRANG TRÍ KHÔNG MANG NGHĨA (${result.decorativeSlop.length} chỗ, bỏ hoặc đổi theo luật ghi ở từng dòng; phong cách đã chọn có khối riêng cho thứ đó thì bỏ qua):`);
+      for (const item of result.decorativeSlop) problems.push(`  ${item}`);
     }
     if (result.scrollbarStyles?.length > 0) {
       problems.push(`THANH CUỘN KHÁC MẪU (${result.scrollbarStyles.length} luật, dùng khối scrollbar của tokens.css: 4px, ẩn tới khi rê hay cuộn):`);
