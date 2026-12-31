@@ -244,8 +244,8 @@ Thứ tư 14/09". Đừng xuống dòng, đừng cho nhãn cùng màu với giá
 
 ## Ngôn ngữ
 
-**T24. Chốt ngôn ngữ của copy TRƯỚC khi viết cái nhãn đầu tiên.** Tự tìm, chỉ hỏi
-khi tìm ra mâu thuẫn:
+**T24. Chốt ngôn ngữ, tên gọi và giọng của copy TRƯỚC khi viết cái nhãn đầu tiên.**
+Ngôn ngữ thì tự tìm, chỉ hỏi khi tìm ra mâu thuẫn:
 
 | Tìm thấy | Theo cái gì |
 | --- | --- |
@@ -256,6 +256,29 @@ khi tìm ra mâu thuẫn:
 
 **Trộn hai thứ tiếng trong một màn nặng hơn chọn nhầm tiếng.** "Mật khẩu" đứng
 cạnh "Sign in" đọc ra là làm dở dang. Chọn nhầm tiếng thì ít ra còn nhất quán.
+
+**Cùng lượt grep đó, rút thêm ba thứ** từ file i18n, nhãn, toast, câu lỗi đang có. Chốt
+tiếng gì mà không chốt từ gì thì màn mới vẫn lệch: code gọi "Khách hàng", màn mới ghi
+"Người dùng".
+
+| Rút gì | Lệch thường gặp | Theo |
+| --- | --- | --- |
+| **Tên gọi**: danh từ cho từng đối tượng, động từ cho từng hành động | Dự án ghi "Khách hàng", "Thêm", "Gỡ"; màn mới ghi "Người dùng", "Tạo", "Xoá" | Đúng từ của dự án, kể cả khi ví dụ trong skill dùng từ khác. `O4` giữ một tên suốt luồng mới; luật này nối luồng mới với tên đã có |
+| **Xưng hô**: "bạn", "quý khách", "anh/chị", hay câu không chủ ngữ ("Đã lưu") | Màn cũ "Quý khách…", màn mới "Bạn…" | Cách đang dùng nhiều nhất |
+| **Kiểu câu**: nút một chữ hay động từ + danh từ, thông báo ngắn hay đầy đủ | Nút cũ "Lưu", "Huỷ"; nút mới "Lưu thay đổi của bạn" | Cách đang dùng nhiều nhất |
+
+Nguồn nào thắng, từ trên xuống: lời người dùng dặn trong lượt này và `DESIGN.md` (`D10`), file
+i18n hay bảng thuật ngữ của dự án, màn cùng luồng, phần còn lại của app.
+
+- **Theo cách dự án gọi, không theo lỗi của dự án.** Sai chính tả, câu sáo, câu lỗi
+  chung chung (`T33`) thì không chép sang màn mới. Màn cũ để nguyên nếu đề không bảo sửa.
+- **Một thứ hai tên** ("Đơn hàng" ở 8 chỗ, "Order" ở 2): theo tên nhiều hơn; ngang nhau thì theo
+  màn cùng luồng. Không hỏi, lúc giao báo một dòng chỗ còn lệch.
+- **Dự án trống:** câu đứng được không chủ ngữ thì không xưng ("Đã lưu", "Chưa có đơn nào"),
+  cần xưng thì "bạn". Kiểu câu theo `T33` (tiếng Việt) hay `T29` (tiếng Anh).
+
+Dòng `Audit:` nói thêm một đoạn: *"Chữ: tiếng Việt, chuỗi ở `messages/vi.json`; gọi Khách hàng,
+Thêm / Gỡ; xưng bạn."* Chốt xong cho cả dự án thì ghi vào mục Chữ của `DESIGN.md` (`D10`).
 
 **T25. Placeholder chỉ có khi nó nói thêm điều nhãn chưa nói.**
 
@@ -361,6 +384,8 @@ dự án.
 - **Một việc một cặp từ, suốt app.** "Sign in / Sign out" hoặc "Log in / Log out", không trộn. `Delete` là xoá hẳn, `Remove` là gỡ khỏi một nhóm: hai việc khác nhau thì hai từ khác nhau.
 - **Không "Please", không dấu chấm than** trong thông báo thường. "Project deleted", không "Your project has been deleted successfully!".
 
+Copy tiếng Việt có luật tương ứng ở `T33`.
+
 **T30. Câu văn chạy nhiều dòng dùng `text-sm/6`, chữ một dòng trong control giữ dòng mặc định.**
 
 Đoạn có thể chạy từ hai dòng trở lên (mô tả dưới tiêu đề modal, thân hộp xác nhận,
@@ -369,3 +394,26 @@ Chữ tiếng Việt có dấu chồng hai tầng (`ệ`, `ở`, `ữ`): dòng 2
 làm dấu dòng dưới chạm sát chân chữ dòng trên, đoạn đọc ra đặc. Chữ một dòng trong nút, ô nhập, dòng bảng, mục menu, badge giữ dòng
 mặc định: ở đó chiều cao do control quyết, tăng dòng là nút phình. Khoảng giữa tiêu đề
 và đoạn mô tả ngay dưới là `mt-2` (8px), không `mt-1`.
+
+---
+
+## Câu thông báo tiếng Việt
+
+**T33. Thông báo tiếng Việt ngắn, nói việc đã xảy ra, không trang trọng thừa** ⚑. Ứng với `T29`
+của tiếng Anh. Dự án đã có kiểu riêng thì theo dự án (`T24`), trừ câu lỗi không nói được gì.
+
+| Chỗ | Viết | Không viết |
+| --- | --- | --- |
+| Toast xong việc | "Đã lưu", "Đã xoá 3 đơn", "Đã sao chép" | "Bạn đã lưu thành công!", "Thành công!" đứng trơ |
+| Màn kết quả của việc có tiền hay việc người dùng chờ (thanh toán, chuyển khoản, đặt lịch) | "Thanh toán thành công", kèm số tiền và mã giao dịch | Chỉ một dòng "Thành công" không số liệu |
+| Trạng thái rỗng | Đúng thứ đang trống, một dòng mờ: "Chưa có khách hàng nào trong nhóm này" (`components/empty-state.md`) | "Không có dữ liệu", "Ở đây trống trơn! Hãy bắt đầu ngay nào!" |
+| Câu lỗi dưới ô | Nói sai gì: "Email thiếu @", "Mật khẩu cần ít nhất 8 ký tự" | "Vui lòng nhập đúng định dạng email": không nói sai ở đâu (`N6`) |
+| Lỗi tải, lỗi máy chủ | Chuyện gì và làm gì tiếp (`N6`): "Không tải được đơn hàng." + nút Thử lại; biết lý do thì thêm tầng dưới | "Đã có lỗi xảy ra, vui lòng thử lại sau!", "Oops!" |
+| Nút hộp xác nhận | Đúng việc sắp làm: "Xoá đơn", "Huỷ gói" | "Đồng ý", "OK" |
+
+- **Viết hoa chữ đầu và tên riêng**, như chính tả tiếng Việt: "Tạo dự án", không "Tạo Dự Án".
+- **Không dấu chấm than** trong thông báo thường, cùng lý do với `T29`.
+- **"Vui lòng" không mở mọi câu.** Câu nhờ người dùng làm một việc app không tự làm được thì dùng
+  một lần; câu lỗi thì nói thẳng thiếu gì. Dự án xưng "quý khách" (`T24`) thì giữ giọng đó.
+- **Không bịa nguyên nhân hay cam kết**: lỗi chưa rõ vì sao thì nói chuyện gì đã hỏng và cách thử
+  lại, đừng đoán "do mạng yếu"; không "Dữ liệu được bảo mật tuyệt đối" khi không ai nói vậy.

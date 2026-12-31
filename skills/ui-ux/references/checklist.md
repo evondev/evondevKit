@@ -19,7 +19,7 @@ bắt được lỗi nào thì xoá (luật ở `DEVELOP.md`, mục Thêm luật
 - [ ] Theo phong cách của dự án nhưng **không theo lỗi** của dự án: vẫn chỉ một nút chính (`I3`), vẫn một màu nhấn (`M3`).
 - [ ] **Không có `package.json`?** Vậy sắp đưa code gì ra — `.tsx` hay HTML thuần? Đưa JSX cho dự án không React là hỏng.
 - [ ] Đã grep token sẵn có chưa (`--primary`, `--brand`, `font-family`)? Có thì dùng, đừng hỏi.
-- [ ] **Copy sắp viết bằng tiếng gì** — đã grep i18n và nhãn hiện có chưa (`T24`)? Người dùng đang viết tiếng gì, để trả lời bằng tiếng đó (`T27`)?
+- [ ] **Copy sắp viết bằng tiếng gì, gọi đối tượng và hành động bằng từ nào, xưng hô ra sao** — đã grep i18n và nhãn hiện có chưa (`T24`)? Người dùng đang viết tiếng gì, để trả lời bằng tiếng đó (`T27`)?
 - [ ] Đề bài có từ nào mơ hồ không (bảng, thẻ, danh sách, khung, trang, lịch)?
 - [ ] Đề để hở: đã dựng **đủ bộ khối mặc định** trong file layout chưa, hay làm mỏng dính (`S5`)? Không hỏi phạm vi.
 - [ ] Nhánh `U`, wireframe: dữ liệu mẫu có mục ở trạng thái suy từ giờ (trễ, quá hạn) không; số khối có đè chữ không; sidebar, panel `sticky` còn dính khi cuộn không; thanh công cụ vừa một dòng ở 1280 không (`U3`)?
@@ -100,6 +100,7 @@ bắt được lỗi nào thì xoá (luật ở `DEVELOP.md`, mục Thêm luật
 - [ ] Form có ô mật khẩu: có nút hiện/ẩn chưa, và nó có `type="button"` không (`I27`)?
 - [ ] Có placeholder nào chỉ chép lại nhãn ("Nhập email của bạn") không? Có thì bỏ (`T25`), trừ màn đăng nhập, đăng ký đứng một mình.
 - [ ] Đọc từng câu lỗi: có câu nào **trùng chữ** với placeholder hay nhãn của chính ô đó không? Trùng là bỏ.
+- [ ] **Đọc lại mọi chữ mới so với màn cũ**: cùng đối tượng, cùng hành động có cùng tên không (`T24`, `O4`)? Xưng hô có khớp không? Toast "Đã …", không "… thành công!"; câu lỗi nói sai gì, không "Vui lòng…" chung chung; nút hộp xác nhận ghi đúng việc, không "Đồng ý" (`T33`)? Dự án có i18n thì chuỗi mới nằm trong file i18n chưa?
 - [ ] Chữ đỏ dưới ô có thật sự là lỗi không, hay là **gợi ý bị tô đỏ**? Gợi ý thì xám và hiện sẵn.
 - [ ] Form có khu "Cài đặt nâng cao" thu gọn: là dòng chữ có chevron liền sau, không khung (khung lồng trong card lúc đóng trông như ô select)? Ô bên trong cùng mép trái, cùng bề rộng với ô ngoài? Khối cắt `overflow-y-clip` (không `overflow-hidden` cắt quầng focus hai bên)? Bấm gửi khi ô trong khu sai thì khu tự mở và con trỏ vào ô đó? Lựa chọn riêng tư / công khai nằm ngoài khu? (`components/accordion.md`)
 - [ ] Nút, ô sửa tại chỗ trong dòng bảng: rê vào có tách khỏi nền dòng đang rê không (`bg-foreground/8`, không `/5`, `I10`)? Cột có nút mũi tên (vai trò, trạng thái) thì các mũi tên có thẳng một cột không (nút rộng bằng nhãn dài nhất)?

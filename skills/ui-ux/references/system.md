@@ -267,6 +267,11 @@ Skill evon:ui-ux đọc file này trước khi dựng. Sửa tay được; file 
 - Phong cách: nổi (P7), không glass, không gradient
 - Nền tối: có, theo `class="dark"`
 
+## Chữ
+- Tiếng Việt, chuỗi ở `messages/vi.json`
+- Gọi: Học viên (không "Người dùng"), Bài học; nút Thêm / Gỡ (không Tạo / Xoá)
+- Xưng "bạn"; nút động từ + danh từ ("Thêm bài")
+
 ## Người dùng dặn
 - Nút bo tròn hết (đè luật bo góc của skill)
 

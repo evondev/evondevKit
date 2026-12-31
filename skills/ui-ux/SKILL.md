@@ -146,9 +146,10 @@ Rồi áp theo bảng này:
 | **Chưa có component nào** | Gợi ý code từ `references/components/`. Nói rõ đây là gợi ý để họ đặt vào đâu thì đặt |
 | **Không có `package.json`** | HTML/CSS thuần, hoặc WordPress, PHP, Rails, Django. Mẫu trong `references/components/` viết bằng `.tsx` — **dịch sang thẻ HTML + class rồi mới đưa**, đừng dán JSX vào dự án không có React. `references/tokens.css` thì dán thẳng được, nó là CSS thuần |
 
-**Ngôn ngữ của copy cũng tự tìm ở bước này** — grep i18n và nhãn hiện có, luật
-`T24`. Chốt trước khi viết cái nhãn đầu tiên, vì đoán sai thì phải sửa lại toàn
-bộ nhãn chứ không phải một dòng. Copy không phải tiếng Việt thì mở `T28`, `T29`.
+**Ngôn ngữ, tên gọi và giọng của copy cũng tự tìm ở bước này** — grep i18n và nhãn
+hiện có, luật `T24`: tiếng gì, gọi đối tượng và hành động bằng từ nào, xưng hô ra sao.
+Chốt trước khi viết cái nhãn đầu tiên, vì đoán sai thì phải sửa lại toàn bộ nhãn chứ
+không phải một dòng. Copy tiếng Việt thì mở `T33`, không phải tiếng Việt thì `T28`, `T29`.
 
 **Có token sẵn thì dùng, không hỏi.** Chỉ khi grep ra rỗng mới lấy
 `references/tokens.css` và dựng luôn, kể cả khi khách có thể đã có bộ nhận diện:
@@ -383,7 +384,7 @@ thì một trong hai chỗ là sai.
 | **S** | `SKILL.md` mục 1 | Phạm vi: được làm gì, không được tự thêm gì |
 | **N** | `references/principles.md` | **Mười hai nguyên tắc đứng sau mọi luật khác**, mỗi cái một phép thử. Chỗ nào không có spec thì bám nó |
 | **M** | `references/rules-color.md` | Màu, viền, bóng, dark mode, token |
-| **T** | `references/rules-type.md` | Chữ, font, xuống dòng, cắt chữ, copy, ngôn ngữ trả lời và copy tiếng Anh |
+| **T** | `references/rules-type.md` | Chữ, font, xuống dòng, cắt chữ, copy, ngôn ngữ trả lời và copy tiếng Anh, tên gọi và giọng theo dự án, thông báo tiếng Việt |
 | **F** | `references/rules-form.md` | Khối, lưới, bo góc, khoảng thở, icon, hiệu ứng |
 | **I** | `references/rules-state.md` | Nút, hover, focus, danh sách, modal |
 | **R** | `references/responsive.md` | **Mọi luật về màn hẹp, ngưỡng kiểm 375px** |
