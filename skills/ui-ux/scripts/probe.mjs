@@ -3952,7 +3952,14 @@ async function verifyGradientContrast(page, measurements) {
     let worstSample = "";
     for (const { sample, ...rect } of rects) {
       if (rect.width < 1 || rect.height < 1) continue;
-      const shot = await page.screenshot({ clip: rect, animations: "disabled" });
+      // Chữ nằm ngoài khung nhìn (trang cuộn ngang, chữ dưới màn đầu) thì Playwright từ chối chụp vùng đó và cả
+      // probe dừng. Bỏ mẫu đó, đo các mẫu còn lại.
+      let shot;
+      try {
+        shot = await page.screenshot({ clip: rect, animations: "disabled" });
+      } catch {
+        continue;
+      }
       const ratio = await page.evaluate(readPixelContrast, { base64: shot.toString("base64"), textColor: check.textColor });
       if (ratio < worstRatio) [worstRatio, worstSample] = [ratio, sample];
     }

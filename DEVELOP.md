@@ -67,6 +67,9 @@ Test ở máy đọc thẳng `~/dev/evondevKit` nên không bị cache, không c
 
 Trước khi commit chạy `node skills/ui-ux/scripts/lint-skill.mjs` từ gốc repo.
 
+Bộ đề chấm lại ở `evals/` (cách chạy trong `evals/README.md`): `node evals/run.mjs --tag nhanh` trước mỗi lần
+push, cả bộ trước khi lên minor hay khi gọt luật, rồi `node evals/compare.mjs <label cũ> <label mới>`.
+
 ## Ra bản mới
 
 Người đã cài chỉ nhận bản mới khi `version` trong `.claude-plugin/plugin.json` tăng. Push

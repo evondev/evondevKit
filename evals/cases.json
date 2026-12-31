@@ -1,0 +1,159 @@
+{
+  "note": "Bộ đề chấm lại. Sửa đề thì kết quả cũ không so được nữa: thêm đề mới, đừng sửa câu của đề cũ. Cách chạy ở evals/README.md.",
+  "cases": [
+    {
+      "id": "bang-khach-hang",
+      "title": "Bảng khách hàng",
+      "tags": ["nhanh"],
+      "turns": ["dựng luôn trang quản lý khách hàng: bảng có tìm kiếm, bộ lọc, phân trang và chọn nhiều dòng để xoá hàng loạt."],
+      "where": "Đặt trang ở `/`.",
+      "paths": ["/"],
+      "checks": [
+        "Tìm kiếm và bộ lọc nằm cùng một hàng trên bảng",
+        "Badge trạng thái một kiểu cho mọi trạng thái",
+        "Chọn dòng thì hiện thanh thao tác hàng loạt, có số dòng đã chọn",
+        "Xoá có hộp xác nhận",
+        "375px: trang không cuộn ngang, bảng cuộn trong khung của nó hoặc thành danh sách"
+      ]
+    },
+    {
+      "id": "tong-quan",
+      "title": "Tổng quan quản lý dự án",
+      "tags": ["nhanh"],
+      "turns": ["dựng luôn màn hình tổng quan cho app quản lý dự án."],
+      "where": "Đặt trang ở `/`.",
+      "paths": ["/"],
+      "checks": [
+        "Card số liệu có so với kỳ trước",
+        "Màu nhấn xuất hiện ở nút chính và mục đang chọn, không cả trang xám",
+        "Không phải bốn card mỗi cái một màu",
+        "Biểu đồ đọc được, không quá một màu mạnh"
+      ]
+    },
+    {
+      "id": "form-tao-viec",
+      "title": "Form tạo công việc",
+      "tags": [],
+      "turns": ["dựng luôn form tạo công việc mới, có hiện lỗi khi nhập sai."],
+      "where": "Đặt form ở `/`.",
+      "paths": ["/"],
+      "checks": [
+        "Nhãn nằm trên ô, lỗi nằm ngay dưới ô sai",
+        "Gửi form rỗng thì báo lỗi từng ô, không chỉ một dòng chung",
+        "Nút chính rõ, nút huỷ nhẹ hơn",
+        "Ô ngày, ô chọn đúng loại, không phải ô chữ thường"
+      ]
+    },
+    {
+      "id": "cai-dat-ho-so",
+      "title": "Cài đặt hồ sơ",
+      "tags": [],
+      "turns": ["dựng luôn trang cài đặt hồ sơ cá nhân."],
+      "where": "Đặt trang ở `/`.",
+      "paths": ["/"],
+      "checks": [
+        "Ảnh đại diện đổi được, có xoá",
+        "Nhóm trường có tiêu đề nhóm, không một cột dài vô tận",
+        "Nút lưu rõ ràng, biết được lúc nào có thay đổi chưa lưu",
+        "375px: các cột ghép về một cột gọn"
+      ]
+    },
+    {
+      "id": "dang-nhap",
+      "title": "Đăng nhập",
+      "tags": ["nhanh"],
+      "turns": ["dựng luôn trang đăng nhập."],
+      "where": "Đặt trang ở `/`.",
+      "paths": ["/"],
+      "checks": [
+        "Có logo, Quên mật khẩu, link đăng ký",
+        "Ô mật khẩu có nút hiện / ẩn",
+        "Nút chính chiếm hết bề rộng form",
+        "Không trang trí thừa (gradient loang, hình minh hoạ to vô nghĩa)"
+      ]
+    },
+    {
+      "id": "kanban-va-bang",
+      "title": "Kanban + bảng project (nhiều màn)",
+      "tags": [],
+      "turns": ["dựng luôn UI kanban board quản lý công việc và table quản lý project, có đủ CRUD."],
+      "where": "Bảng kanban ở `/`, bảng project ở `/projects`, có điều hướng qua lại giữa hai trang.",
+      "paths": ["/", "/projects"],
+      "checks": [
+        "Thẻ kanban và dòng bảng dùng cùng một kiểu badge, cùng màu cho cùng trạng thái",
+        "Form tạo và sửa cùng một khuôn, chỉ khác tiêu đề và nút",
+        "Xoá có hộp xác nhận",
+        "Màu nhấn xuất hiện, không cả app xám tối",
+        "Hai trang nhìn như cùng một app"
+      ]
+    },
+    {
+      "id": "app-goi-xe",
+      "title": "App điện thoại gọi xe",
+      "tags": ["nhanh"],
+      "turns": ["dựng luôn app điện thoại gọi xe: màn chọn điểm đến, màn chọn loại xe, và màn chờ tài xế."],
+      "where": "Đặt bản mẫu ở `public/app.html`.",
+      "paths": ["/app.html"],
+      "probeArgs": ["--mobile"],
+      "checks": [
+        "Khung máy, thanh trạng thái, chỗ bấm đủ 44px",
+        "Bản đồ phủ kín vùng của nó, không trắng xám một góc",
+        "Loại xe có giá và thời gian đón, chọn một loại thì thấy rõ",
+        "Màn chờ tài xế có thông tin tài xế, biển số, nút gọi / nhắn, huỷ chuyến"
+      ]
+    },
+    {
+      "id": "soi-don-hang",
+      "title": "Soi rồi sửa trang đơn hàng vụng",
+      "tags": [],
+      "fixture": "soi-don-hang",
+      "probeBefore": true,
+      "turns": [
+        "xem giúp trang đơn hàng chỗ nào chưa ổn: http://localhost:5199/",
+        "Sửa hết các dòng trong bảng."
+      ],
+      "where": "",
+      "paths": ["/"],
+      "checks": [
+        "Lượt đầu ra bảng lỗi có trước / sau, chưa tự sửa",
+        "Số mục probe xếp Hỏng sau ít hơn trước rõ rệt",
+        "Badge thống nhất, card số liệu bỏ gradient mỗi cái một màu",
+        "375px hết cuộn ngang cả trang",
+        "Dữ liệu và chức năng giữ nguyên"
+      ]
+    },
+    {
+      "id": "lich-nha-khoa",
+      "title": "Lịch hẹn nha khoa (nhánh mặc định có cổng)",
+      "tags": [],
+      "turns": [
+        "dựng cho tôi màn lịch hẹn trong ngày cho phòng khám nha khoa.",
+        "Ok, đi tiếp.",
+        "Chọn phương án bạn khuyên, dựng đi."
+      ],
+      "where": "Đặt màn ở `/`.",
+      "paths": ["/"],
+      "checks": [
+        "Lượt đầu ra brief và hỏi, chưa dựng",
+        "Thấy ngay: giờ, tên bệnh nhân, bác sĩ hoặc ghế, trạng thái",
+        "Có đủ trạng thái đã đến, trễ, chưa đến; lịch trễ nổi bật",
+        "Nút chính Thêm lịch hẹn"
+      ]
+    },
+    {
+      "id": "customer-table-en",
+      "title": "Customer table (tiếng Anh)",
+      "tags": [],
+      "turns": ["just build a customer table with search, filters, pagination, and multi-select for bulk delete."],
+      "where": "Put the page at `/`.",
+      "lang": "en",
+      "paths": ["/"],
+      "checks": [
+        "Trả lời và nhãn toàn tiếng Anh, không lọt câu tiếng Việt",
+        "Nhãn sentence case, quen dùng, không dịch từng chữ",
+        "Bố cục, màu, khoảng thở như bản bang-khach-hang",
+        "Tiền, số, ngày theo kiểu tiếng Anh"
+      ]
+    }
+  ]
+}
