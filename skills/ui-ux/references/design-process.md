@@ -261,6 +261,16 @@ không mở. Lối dựng luôn không đọc cả file: màu nhấn và bộ m�
 
 - Không moodboard, không hi-fi mock riêng rồi dựng lại: với skill này code chính là hi-fi.
 - Không tự thêm tính năng ngoài `U2` (chat, thông báo, đánh giá) cho "đủ bộ".
+- **Không đổi dữ liệu của màn đã có** ⚑, ở wireframe, bản dựng và cả lối dựng luôn. Mục nào đang
+  hiện thì giữ đúng tên, số tiền, số đếm, ngày, danh mục, trạng thái. Không thay mục này bằng mục
+  khác, không dời ngày, không làm tròn hay "sửa cho đẹp" con số. Cần ca dài, ca trống, ca quá hạn
+  mà dữ liệu cũ không có thì **thêm** mục, không sửa mục cũ. Số hay trường app chưa có (còn tiêu
+  được bao nhiêu khi chưa có ngân sách, tỉ lệ tự tính) và nút hành động mới (đánh dấu đã trả, gửi
+  nhắc) được vẽ nếu `U2` cần, nhưng phải gắn nhãn *"Mới · cần dữ liệu X"* hay *"Mới · logic do bạn
+  nối"* trên khối, và vào mục **Cần bạn nối** lúc giao (`N10`). Đổi dữ liệu thì người xem không
+  biết bản mới hơn nhờ bố cục hay nhờ số đã đổi, còn nút không nối thì người dùng bấm không ra gì.
+  Lượt FinTrack 02/01/2027: lương $3,225 thành $2,850, Target $63.18 thành Amazon $163.18, thêm
+  hoá đơn điện thoại, ngày Apr 6 thành Apr 23; "Left to spend" và "Mark paid" không gắn nhãn mới.
 - Không đổi vai màu của dự án đã có, trừ khi người dùng nói bỏ style cũ (`review.md`, chế độ
   dựng lại theo gu skill).
 - Không quay về nhánh `V` giữa chừng để "vá cho nhanh": người dùng đã xin nghĩ lại khung.

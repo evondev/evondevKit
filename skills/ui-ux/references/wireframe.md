@@ -11,6 +11,15 @@ không mở file này.
   C đặt ô tìm lên trước, lọc sau. Ba phương án chỉ khác bo góc hay màu là **một** phương án.
   Lấy chiến lược từ bảng **Bố cục nội dung** đầu `layouts/app.md`, theo việc chính ở `U2`; không
   phương án nào mặc nhiên là "hàng ô số + biểu đồ + bảng" nếu việc chính không phải nhìn tổng quan.
+- **Màn đã có UI: một phương án giữ khung cũ** ⚑. Cùng các khối, cùng thứ tự, cùng kiểu trình bày
+  (kanban vẫn là kanban, bảng vẫn là bảng), chỉ sửa những lỗi ở bảng Lỗi hiện tại sửa được mà
+  không dời khối: nhãn bị cắt, số lặp, badge quá hạn không nổi, chọn tháng đặt sai chỗ. Tên phương
+  án ghi rõ *"Giữ khung"*. Dòng "đổi gì" ghi lỗi nào **không** sửa được khi giữ khung và vì sao
+  (*"7 còn nguyên: vẫn phải quét ngang bốn cột"*). Phương án này không buộc phải là khuyên dùng.
+  Chỉ bỏ khi đề nói thiết kế từ đầu hay bỏ bố cục cũ, hoặc khung cũ hỏng tới mức không có màn dùng
+  được (vỡ hẳn ở mọi khổ). Bỏ thì ghi một dòng lúc gửi wireframe nói vì sao. Người chỉ muốn
+  "đẹp hơn" cần một lựa chọn quen mắt, người duyệt cũng cần nó để thấy phương án kia hơn ở đâu.
+  Lượt FinTrack 02/01/2027: cả ba phương án đều bỏ kanban, người dùng không có lối an toàn để chọn.
 - **Mặc định xám.** Ảnh là khối xám có tỉ lệ thật. Mở ra người dùng nhìn bố cục trước, không
   sa vào màu; màu nhấn chỉ bật bằng nút Màu trên thanh công cụ (dưới). Xám chỉ là tắt màu nhấn,
   còn lại vẫn là token và component thật (dòng "Wireframe dựng bằng chính token…" dưới).
@@ -58,7 +67,9 @@ không mở file này.
     xanh ngọc, nút xanh ngọc, nhưng ô tìm và select focus vẫn viền và ring màu chàm ở mọi nấc,
     cả nấc Xám. Probe báo "Token focus không theo màu nhấn".
 - **Nội dung thật**: chữ lấy từ dữ liệu của dự án, cả ca dài nhất và ca trống. Wireframe chữ
-  "Lorem" thì không thấy được card quá tải.
+  "Lorem" thì không thấy được card quá tải. **Màn đã có UI thì giữ nguyên dữ liệu đang hiện**
+  (luật giữ dữ liệu ở `U5` của `design-process.md`): không đổi số, tên, ngày; mục hay số mới
+  phải gắn nhãn *"Mới · cần dữ liệu X"* ngay trên khối.
 - **Dữ liệu mẫu có đủ mọi trạng thái, nhất là trạng thái suy từ giờ.** Màn có mốc "bây giờ"
   (lịch hẹn, hạn chót, đơn đang giao) thì thứ người dùng cần thấy nhất thường là thứ **đã quá
   mốc mà chưa xong**: khách trễ giờ hẹn chưa đến, việc quá hạn, đơn giao chậm. Nó không nằm
