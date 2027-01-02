@@ -223,7 +223,8 @@ một chút nào"*.
   đưa vào hạng Gu", để chặn các dòng đòi đổi nhận diện. Nó chặn luôn thứ đáng nói:
   8/8 thẻ có badge, năm màu đè lên ảnh; badge, font, sidebar chữ đậm đều xấu
   mà không được nêu.
-- **Gu tối đa năm dòng** ở chế độ soi, xếp cuối bảng. Hai chế độ dựng lại không giới hạn,
+- **Gu tối đa năm dòng** ở chế độ soi, xếp cuối bảng. Dư thì gộp một dòng dưới bảng *"Gu khác:
+  N chỗ (nền rê nhạt ở 3 nút, badge nền đậm…)"*, không bỏ im. Hai chế độ dựng lại không giới hạn,
   nhưng Gu của một khối chính thì gom vào dòng Gọn của khối đó (`V1c`).
 
 Probe báo không có nghĩa là lỗi Hỏng. Nhiều mục của probe đo theo gu skill, nên đổi
@@ -242,6 +243,7 @@ sang hạng theo bảng này. Những mục xếp Hỏng thì probe đã tự go
 | Nền rê gần như không thấy, nền rê tan vào nền ngoài khung hay trùng nền phía sau (gộp một dòng, ghi các nút; hai chế độ dựng lại thì tự sửa theo `components/button.md`), nền rê trùng màu viền của chính nút, viền đổi màu lúc rê, rê khác hình mục đang chọn, bấm xong còn dấu thừa, Tab tới còn vẽ vòng focus (`I13`: chế độ soi ghi một dòng Gu, hai chế độ dựng lại thì gỡ), bảng cuộn ngang mất cột, nhóm lựa chọn xếp lưới, số tiền ngắt dòng, số không thẳng hàng, nhãn số lòi ra ngoài vùng vẽ, dấu câu rơi xuống đầu dòng, chữ dưới 12px (gộp một dòng, ghi cỡ nhỏ nhất và chỗ; sửa lên ít nhất 12px), cột dính mà cuộn riêng, nội dung trôi giữa màn rộng (`layouts/app.md`), mục lặp dày chữ | Gu |
 | Select gốc đã tô trên desktop, ô ngày / giờ gốc đã tô, kể cả trong lớp nổi | Chế độ soi: không vào bảng. Hai chế độ dựng lại: Lệch hệ, thay bằng Select dựng (từ 8 mục có ô tìm) và ô chọn ngày có popover lịch |
 | Trang trí không mang nghĩa (nền hoa văn, vạch một bên, viền màu dày, bóng cứng, chuyển động lặp, nhãn in hoa trên tiêu đề, chữ in hoa dài) | Gu, theo luật ghi ở từng dòng (`F27`, `F28`, `T31`). Brand của dự án cố ý dùng (nền lưới của bộ nhận diện, kiểu neobrutal) thì không vào bảng |
+| Khối Hệ hình, dòng ⚠ (thang chữ nhiều cỡ hay cỡ sát nhau, tiêu đề không nổi hơn chữ thân, quá bốn tông xám cho chữ, quá hai nhóm sắc nhấn, quá bốn độ đậm, khoảng cách lẻ ngoài thang) | Lệch hệ khi dự án có token mà trang dùng giá trị ngoài token (chỉ ra token); không có token thì Gu, gộp một dòng mỗi loại. Nhánh `U` đưa vào phần "Lỗi nhìn thấy" của bảng Lỗi hiện tại (`design-process.md`, `U2`) |
 | Lỗi console | Không vào bảng. Ghi một dòng dưới bảng |
 
 Nền rê yếu là Gu ở chế độ soi (chủ dự án chốt): rê nhạt không làm hỏng việc gì, người
@@ -297,7 +299,8 @@ kiểm"* và làm tiếp, không chặn. Mỗi chỗ màn lệch quy ước thà
   dòng: người dùng có thể muốn cái này mà không muốn cái kia.
 - **Đi đủ các loại trong bảng trên từng route đã soi**, không chỉ route nhiều control. Khối quảng bá
   và điều hướng lặp hay nằm ở trang chủ, nơi probe ít đo ra gì.
-- Tối đa mười dòng, xếp sau Lệch hệ, trước Gu.
+- Tối đa mười dòng, xếp sau Lệch hệ, trước Gu. Dư thì một dòng dưới bảng kể tên từng chỗ còn lại,
+  người dùng muốn thì trả lời để thêm.
 - Định dạng dữ liệu (số lẻ dài, đơn vị lẫn lộn) nằm ở hàm của họ (`N10`): không lên bảng,
   nhắc một dòng dưới bảng.
 

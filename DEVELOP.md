@@ -120,6 +120,7 @@ thường đẻ ra triệu chứng khác ở lần dựng sau.
 - **Một luật một chỗ.** Thêm luật vào đúng file của nhóm nó. `SKILL.md` chỉ được trỏ số hiệu.
 - **Thêm luật xong thì rà lại file mẫu trong `layouts/` và `components/`** xem chúng có vi phạm luật vừa thêm không. Code mẫu được chép nguyên, nên một lỗi nằm trong đó sẽ đi khắp nơi. Đã xảy ra thật hai lần.
 - **Skill ghi luật và lý do, không ghi lịch sử.** Không ngày tháng, không tên trang hay dự án test, không "lượt hai", không kể các bản đã thử. Bản sai mà AI dễ tự làm lại thì một câu "Đừng X: hậu quả". Ngày và chỗ dính ghi trong commit message. Quyết định của chủ dự án giữ đúng động từ gốc ("chốt", "bỏ", "chọn"…), không kèm ngày, không tự nâng thành "chốt". Ngày tháng duy nhất được ghi trong skill là cột "Chốt ngày" của `locked-rules.md`.
+- **Trần số dòng nào cũng nói phần dư đi đâu.** "Tối đa tám dòng", "tối đa ba vòng" mà không nói phần vượt thì AI bỏ im phần vượt, kể cả lỗi hạng Hỏng. Viết kèm: gộp một dòng dưới bảng, ghi lúc giao, hay tự đoán có ghi nguồn.
 - **Đánh số liền mạch trong nhóm.** Đừng đẻ `15b`, `15c`, `17d` chen vào giữa.
 - **Luật chưa qua vòng test nào thì gắn dấu ⚑**, để người dùng biết đang dùng thứ chưa ai thử.
 - **Giữ skill nhẹ.** `SKILL.md` và các file "luôn mở" bị nạp ở mọi task. Luật chỉ cần cho một loại

@@ -207,7 +207,8 @@ bảy dòng chữ trong lượt trả lời, mà thành code thật và một tr
    đó là component thật để probe đo.
 
    Trang là công cụ để duyệt: flat như gu skill, không hero, không lời quảng cáo.
-6. **Probe trang đó** (`--sweep`) tới khi danh sách `P` trống, tối đa ba vòng.
+6. **Probe trang đó** (`--sweep`) tới khi danh sách `P` trống, tối đa ba vòng. Mã còn lại thì
+   ghi từng mã và lý do trong tin gửi, như cổng 3 (`checklist.md`).
 7. **Cổng duy nhất của lối này**: gửi link, kèm một dòng *"Duyệt thì trả lời `ok`. Muốn đổi
    màu nhấn, font, bo góc thì nói: đổi ở token, mọi component đổi theo."* Dừng chờ.
 

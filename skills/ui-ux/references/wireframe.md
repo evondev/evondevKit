@@ -75,7 +75,8 @@ không mở file này.
   Ba dòng đó cũng là nội dung khung lý do trên trang wireframe (dưới), hai chỗ cùng một chữ.
   Có bảng Lỗi hiện tại (`U2`) thì dòng "đổi gì" ghi số lỗi phương án sửa và lỗi nào chưa
   (*"sửa 1, 2, 4; 3 cần dữ liệu đánh giá"*). Phương án khuyên dùng là phương án sửa nhiều lỗi
-  nặng nhất mà không đẻ chỗ vấp mới.
+  nặng nhất mà không đẻ chỗ vấp mới. Dòng phần "Lỗi nhìn thấy" (chữ, màu, khoảng cách) không tính
+  vào đây: wireframe xám, bản dựng sửa hết các dòng đó ở mọi phương án.
   Phương án cần dữ liệu hay logic chưa có (khoảng cách, chế độ xem mới) thì ghi rõ
   *"cần dữ liệu X, logic do bạn nối"* (`N10`).
 - **Tính cả khung app vào bề ngang.** App đã có sidebar điều hướng mà phương án thêm một cột

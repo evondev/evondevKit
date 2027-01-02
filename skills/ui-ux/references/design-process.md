@@ -30,7 +30,7 @@ trả lời `dựng luôn`."* (tiếng Anh: *"Reply `just build it` to skip the 
 | Bước | Ra cái gì | Cổng |
 | --- | --- | --- |
 | `U1` Brief | Một khối ngắn: sản phẩm, người dùng, việc chính, nền tảng | Gộp với `U2`, **cổng 1** |
-| `U2` Việc chính của từng màn | Bảng: đến để làm gì, so sánh bằng gì, hành động cuối, quy ước loại sản phẩm. Màn đã có UI: thêm bảng Lỗi hiện tại và trang lỗi có ảnh | **Cổng 1**: người dùng sửa hoặc trả lời `ok` |
+| `U2` Việc chính của từng màn | Bảng: đến để làm gì, so sánh bằng gì, hành động cuối, quy ước loại sản phẩm. Màn đã có UI: thêm bảng Lỗi hiện tại ba phần (việc chính, Hỏng đo được, lỗi nhìn thấy) và trang lỗi có ảnh | **Cổng 1**: người dùng sửa hoặc trả lời `ok` |
 | `U3` Wireframe | 2–3 phương án bố cục khác nhau thật, nội dung thật, có ảnh; một thanh công cụ: phương án, gọn chữ, bỏ lặp, màu, desktop / mobile, trạng thái, khung lý do; tự rà đủ như lối rà trước khi gửi | **Cổng 2**: người dùng chọn |
 | `U4` Dựng thật | Code theo phương án đã chọn, probe tới khi danh sách `P` trống | Như cổng 3 của `checklist.md` |
 
@@ -49,7 +49,8 @@ Chưa qua cổng 2 thì **không đụng file nào của dự án**. Wireframe v
   dùng nhiều** (điện thoại hay máy tính), **điểm khác biệt** (thứ sản phẩm bán mà nơi khác
   không có).
 - Dòng nào không suy ra được thì hỏi, **tối đa năm câu, gửi một lần**, mỗi câu kèm câu trả
-  lời đoán sẵn để người dùng chỉ cần gõ `ok`.
+  lời đoán sẵn để người dùng chỉ cần gõ `ok`. Còn dòng chưa rõ thì tự đoán, ghi nguồn *đoán*
+  trong brief để người dùng thấy mà sửa.
 - **Không viết persona, không vẽ hành trình người dùng, không bịa số liệu nghiên cứu.**
   Model không phỏng vấn được ai. Brief chỉ ghi điều đọc được từ code hoặc người dùng đã nói,
   mỗi dòng ghi nguồn: *đọc code*, *người dùng nói*, *đoán*.
@@ -89,17 +90,43 @@ nào, và người duyệt không có gì để chấm phương án hơn kém. S
 - **Soi theo việc chính trước, lỗi đo được sau.** Mỗi màn đi đúng một lượt việc chính ở bảng trên
   (đến để làm gì, so sánh bằng gì, hành động cuối) và ghi chỗ vấp: thứ dùng để chọn bị giấu hay
   đứng sau, phải mở từng mục mới so được, nút chính nằm dưới màn đầu ở 375, bước thừa, trạng thái
-  thiếu (rỗng, lỗi, đang tải), chữ không nói được việc (`N6`). Rồi thêm lỗi probe xếp Hỏng
-  (bảng hạng mục probe trong `review.md`), mỗi lỗi một dòng, không chép cả báo cáo.
-- **Bảng Lỗi hiện tại**, tối đa tám dòng đánh số, nặng xếp trước. Cột: `#`, Màn, Người dùng vấp ở
-  đâu (một câu nói bằng việc), Thấy ở (khổ, ảnh), Nguồn (*đi việc chính*, *probe*, *người dùng
-  nói*). **Không có cột Sửa**: cách sửa là việc của wireframe. Lỗi dáng bản dựng sẽ tự sửa theo
-  luật (vòng focus, thanh cuộn, control gốc, `F27`) không chiếm dòng; gộp một dòng cuối bảng
-  *"Lỗi dáng: N chỗ, bản dựng tự sửa"*.
-- **Trang lỗi** `$TMPDIR/evon-design/loi-hien-tai.html`: mỗi dòng bảng một khối, số và câu lỗi làm
-  tiêu đề, ảnh chụp có khoanh đúng chỗ lỗi (chèn `outline` đỏ bằng `page.addStyleTag` trước khi
-  chụp), chú thích một dòng. Server tĩnh, link bấm được và thử link trước khi gửi như `V5`. Môi
-  trường có công cụ đăng trang thì đăng thêm, link local vẫn gửi.
+  thiếu (rỗng, lỗi, đang tải), chữ không nói được việc (`N6`). Rồi tới lỗi probe xếp Hỏng
+  (bảng hạng mục probe trong `review.md`) và khối Hệ hình, vào phần 2 và 3 của bảng dưới, không
+  chép cả báo cáo.
+- **Bảng Lỗi hiện tại**, ba phần, đánh số liền từ 1 qua cả ba phần. Cột: `#`, Màn, Người dùng vấp
+  ở đâu (một câu nói bằng việc), Thấy ở (khổ, ảnh), Nguồn (*đi việc chính*, *probe P3*, *hệ hình*,
+  *nhìn ảnh*, *người dùng nói*). **Không có cột Sửa**: cách sửa là việc của wireframe và bản dựng.
+  1. **Việc chính**: tối đa tám dòng, nặng xếp trước. Dư thì một dòng dưới phần này *"Còn N chỗ
+     vấp nhẹ hơn: …"*, mỗi chỗ vài chữ, không bỏ im.
+  2. **Hỏng đo được**: mọi mã `P` trong danh sách "Việc phải đối chiếu" của probe, gộp cùng gốc
+     thành một dòng (*"Chữ phụ xám nhạt, 2.5:1, ở 12 chỗ: email, ô tìm, nhãn số"*, nguồn
+     *probe P3–P14*). **Trần tám dòng của phần 1 không đẩy được phần này ra.** Mã trùng gốc với
+     một dòng phần 1 (khung giấu chữ của dòng "cắt nhãn") thì ghi mã vào cột Nguồn của dòng đó.
+     Mã nào không lên bảng thì ghi một dòng dưới bảng nói vì sao, như `V5`. Đừng để phần 1 đầy
+     rồi bỏ mã `P`: chữ xám 2.5:1 ở cả chục chỗ rơi khỏi bảng mà không ai biết.
+  3. **Lỗi nhìn thấy**: chữ, màu, khoảng cách, lấy số từ khối **Hệ hình** của probe (in ngay trước
+     "Việc phải đối chiếu"). Mỗi dòng ⚠ một dòng bảng, thêm các mục probe xếp Lệch hệ hay Gu mà
+     người nhìn thấy ngay (chữ dưới 12px, sidebar mục sát nhau, chỗ bấm 24–31px), gộp theo loại,
+     tối đa sáu dòng; dư thì gộp một dòng dưới phần này như phần 1. Câu lỗi nói người dùng thấy gì, số đo để sau: *"Năm tông xám cho chữ, không
+     biết dòng nào phụ hơn dòng nào (#080808 tới #a0a0a0)"*, *"Mười cỡ chữ, 12 với 13, 14 với 15 đứng
+     cạnh nhau nhìn như gõ nhầm"*. Mắt soi ảnh thấy thêm mà probe không đo (chữ thân quá to so với
+     mật độ dữ liệu, màu nhấn rải ở năm chỗ không cùng vai) thì thêm, nguồn *nhìn ảnh*. Màu nhấn và
+     font của brand **không phải lỗi** (`review.md`, sau bảng `V1`): chỉ nói số lượng và chỗ dùng
+     lệch vai, không nói "màu tím xấu". Hệ hình không có ⚠ thì một dòng *"Hệ hình ổn: 5 cỡ chữ,
+     2 tông xám, không khoảng cách lẻ"*, không bỏ trống phần này.
+
+  Wireframe xám không sửa phần 3: `U4` sửa bằng token, `so-sanh.html` có khối trước và sau cho
+  từng dòng. Lỗi dáng bản dựng tự sửa theo luật mà người xem không thấy ngay (vòng focus, thanh
+  cuộn, control gốc, `F27`) không chiếm dòng; gộp một dòng cuối bảng *"Lỗi dáng: N chỗ, bản dựng
+  tự sửa"*.
+- **Trang lỗi** `$TMPDIR/evon-design/loi-hien-tai.html`: ba phần như bảng, mỗi dòng bảng một khối,
+  số và câu lỗi làm tiêu đề, ảnh chụp có khoanh đúng chỗ lỗi (chèn `outline` đỏ bằng
+  `page.addStyleTag` trước khi chụp), chú thích một dòng. Khối phần 3 khoanh các phần tử mẫu probe
+  ghi (`samples` trong `visualSystem` của `report.json`) và kèm một dải số đo vẽ bằng HTML: thang
+  chữ thì mỗi cỡ một dòng chữ mẫu đúng cỡ, ghi px và số chỗ dùng; màu thì mỗi tông một ô màu có mã
+  và số chỗ; khoảng cách thì giá trị lẻ cạnh giá trị thang gần nhất. Người xem thấy ngay 12 và 13px
+  gần như một, không phải đọc số. Server tĩnh, link bấm được và thử link trước khi gửi như `V5`.
+  Môi trường có công cụ đăng trang thì đăng thêm, link local vẫn gửi.
 - **Lối dựng luôn** (đầu file): vẫn soi, không gửi, không dừng; bảng đi vào tin giao làm khung
   cho phần trước và sau.
 
@@ -135,7 +162,8 @@ không mở. Lối dựng luôn không đọc cả file: màu nhấn và bộ m�
   màn đầu tiên. Wireframe đã chọn nói khung, bảng `D1` nói control nào dùng kiểu nào cho cả bộ.
 - Ráp bằng mẫu của skill (`SKILL.md` mục 2). Chạy probe `--sweep --wireframe "<link phương án
   đã chọn>&mau=mau"` tới khi danh sách `P` trống, tối đa ba vòng (vòng hai trở đi thêm
-  `--dynamic-widths` theo dòng "Vòng sửa sau" của báo cáo, cổng 3). **Mục probe về dáng cũng sửa**, dù không nằm trong `P`: hàng nút
+  `--dynamic-widths` theo dòng "Vòng sửa sau" của báo cáo, cổng 3); mã còn lại sau ba vòng thì lúc
+  giao ghi từng mã và lý do như cổng 3. **Mục probe về dáng cũng sửa**, dù không nằm trong `P`: hàng nút
   header không đồng cỡ, vòng focus, control gốc, lớp nổi không chuyển động, viền trang trí
   đậm, thanh cuộn. Ở `U4` dáng là của skill, nên đó không phải "Lệch hệ để tuỳ" như lúc soi.
   **Danh sách `P` tính cả khung app trên route đó** (header, sidebar,
@@ -196,7 +224,8 @@ không mở. Lối dựng luôn không đọc cả file: màu nhấn và bộ m�
   sửa dáng và sắp lại. Các dòng `V1b` loại bỏ, ẩn, gộp thông tin, gom màu trang trí, chỗ
   vai màu tranh nhau (badge nhiều màu nặng hơn giá), và mọi chỗ **nhận diện** trông xấu theo
   `V1` trong `review.md` (màu vai, font, logo, khối màu đậm) là quyết định sản phẩm và nhận diện: bản
-  dựng giữ nguyên, nhưng tin giao có mục **"Còn thấy"**, tối đa năm dòng đánh số. Mỗi dòng
+  dựng giữ nguyên, nhưng tin giao có mục **"Còn thấy"**, tối đa năm dòng đánh số; dư thì một
+  dòng cuối mục *"Còn N chỗ nhỏ hơn: …"*. Mỗi dòng
   một vấn đề người dùng cuối vấp kèm hướng sửa, nói bằng thứ bậc chứ không bằng màu
   (`V1b`, "Không phải lối vòng để đổi màu"): *"1. Card nào cũng có badge, năm màu đè trên
   ảnh, mắt dừng ở badge trước giá. Chỉ giữ badge ở phòng khác đi (giảm giá, đã xác thực)."*
@@ -219,8 +248,9 @@ không mở. Lối dựng luôn không đọc cả file: màu nhấn và bộ m�
 - **Lúc giao** nói bằng ngôn ngữ trải nghiệm, không bằng class: việc chính giờ làm trong mấy
   bước, thấy ngay ở khổ nào; ảnh trước và sau ở 1280 và 375, là link bấm được và một trang
   `so-sanh.html` như `V5` trong `review.md` (cả ảnh của mục "Còn thấy"). Có bảng Lỗi hiện tại
-  (`U2`) thì `so-sanh.html` đi theo đúng số lỗi, mỗi lỗi một khối trước và sau, lỗi chưa sửa ghi
-  vì sao; danh sách thứ cần bạn nối logic
+  (`U2`) thì `so-sanh.html` đi theo đúng số lỗi, cả ba phần, mỗi lỗi một khối trước và sau, lỗi
+  chưa sửa ghi vì sao. Dòng lỗi nhìn thấy đặt dải số đo trước và sau cạnh nhau (chạy lại probe trên
+  bản dựng, lấy khối Hệ hình: *"10 cỡ chữ → 5"*, *"5 tông xám → 2"*); danh sách thứ cần bạn nối logic
   hay thêm dữ liệu. Cuối tin một dòng **Muốn chỉnh thì nhắn** với 3–4 câu ngắn chọn theo bản vừa
   dựng, như khung lý do của `U3` (*"Thêm màu ở header"*, *"Tiêu đề đậm hơn"*, *"Thoáng hơn"*,
   *"Đổi font"*). Người dùng thường chỉ thấy "chưa đã" mà không gọi được tên.

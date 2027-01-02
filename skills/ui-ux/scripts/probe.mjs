@@ -21,6 +21,8 @@
 // --dynamic-widths: chọn khổ chạy phép đo động, "none" là không khổ nào. Vòng sửa thứ hai trở đi truyền đúng các
 // khổ vòng trước còn lỗi động (cuối báo cáo in sẵn lệnh).
 //
+// Cuối báo cáo, trước danh sách P: khối Hệ hình (cỡ chữ, họ chữ, độ đậm, tông xám, nhóm sắc, khoảng cách lẻ)
+// ở khổ rộng nhất, dòng ⚠ là chỗ vượt mốc, cho phần "Lỗi nhìn thấy" của U2 (design-process.md).
 // --quick: chỉ đo trang đứng yên (bố cục, chữ, tràn, tương phản, control gốc kể cả trong lớp đang ẩn), bỏ Tab,
 // rê chuột, bấm, mở lớp nổi. Vòng đầu cho wireframe (wireframe.md, U3): ~4 lần nhanh hơn, rồi bước
 // tự rà của U3 chạy --sweep đủ phần động trước khi gửi.
@@ -4051,6 +4053,7 @@ async function probeWidth(browser, options, width) {
   const decorativeSlop = await page.evaluate(findDecorativeSlop);
   const scrollbarStyles = await page.evaluate(findScrollbarStyles);
   const heavyNavLinks = await page.evaluate(findHeavyNavLinks);
+  const visualSystem = await page.evaluate(findVisualSystem);
   const staticHoverBlocks = isMobile ? [] : await page.evaluate(findStaticHoverBlocks);
   const brokenImages = await page.evaluate(findBrokenImages);
   const misformattedNumbers = await page.evaluate(findMisformattedNumbers);
@@ -4098,6 +4101,7 @@ async function probeWidth(browser, options, width) {
     decorativeSlop,
     scrollbarStyles,
     heavyNavLinks,
+    visualSystem,
     staticHoverBlocks,
     brokenImages,
     misformattedNumbers,
@@ -4652,6 +4656,165 @@ function findHeavyNavLinks() {
   return findings.slice(0, 3);
 }
 
+// Hệ hình của trang: thang chữ, họ chữ, độ đậm, màu chữ xám, nhóm sắc, khoảng cách lẻ. Không phải lỗi Hỏng,
+// là số đo cho khối "Lỗi nhìn thấy" của U2 (design-process.md) và dòng Lệch hệ / Gu ở chế độ soi. Đã dính
+// 02/01/2027: bảng lỗi hiện tại chỉ nói luồng, không nói gì về chữ, màu, khoảng cách vì không có số.
+function findVisualSystem() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  function readColor(cssColor) {
+    context.clearRect(0, 0, 1, 1);
+    context.fillStyle = "rgba(0, 0, 0, 0)";
+    context.fillStyle = cssColor;
+    context.fillRect(0, 0, 1, 1);
+    const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+
+    return { red, green, blue, alpha: alpha / 255 };
+  }
+  const toHex = (color) => `#${[color.red, color.green, color.blue].map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
+  function readHue(color) {
+    const max = Math.max(color.red, color.green, color.blue);
+    const min = Math.min(color.red, color.green, color.blue);
+    const chroma = max - min;
+    if (chroma === 0) return { hue: 0, chroma, lightness: max / 255 };
+    let hue;
+    if (max === color.red) hue = ((color.green - color.blue) / chroma) % 6;
+    else if (max === color.green) hue = (color.blue - color.red) / chroma + 2;
+    else hue = (color.red - color.green) / chroma + 4;
+
+    return { hue: (hue * 60 + 360) % 360, chroma, lightness: (max + min) / 510 };
+  }
+  // Nhóm sắc theo tên người đọc hiểu. Đỏ, cam, hổ phách, xanh lá thường là màu trạng thái.
+  function nameHue(hue) {
+    if (hue < 15 || hue >= 345) return "đỏ";
+    if (hue < 40) return "cam";
+    if (hue < 65) return "hổ phách";
+    if (hue < 165) return "xanh lá";
+    if (hue < 195) return "xanh ngọc";
+    if (hue < 250) return "xanh dương";
+    if (hue < 300) return "tím";
+
+    return "hồng";
+  }
+  const statusHues = new Set(["đỏ", "cam", "hổ phách", "xanh lá"]);
+  function describe(element) {
+    const tag = element.tagName.toLowerCase();
+    const label = (element.textContent || "").trim().replace(/\s+/g, " ").slice(0, 28);
+    const classes = (element.getAttribute("class") || "").trim().split(/\s+/).slice(0, 4).join(".");
+
+    return `${tag}${classes ? "." + classes : ""}${label ? ` "${label}"` : ""}`;
+  }
+  function isVisible(element) {
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+
+    return rect.width > 2 && rect.height > 2 && style.visibility !== "hidden" && style.display !== "none" && Number(style.opacity) > 0;
+  }
+  function bump(map, key, sample) {
+    if (!map.has(key)) map.set(key, { count: 0, samples: [] });
+    const entry = map.get(key);
+    entry.count += 1;
+    if (sample && entry.samples.length < 2) entry.samples.push(sample);
+  }
+
+  const sizeMap = new Map();
+  const familyMap = new Map();
+  const weightMap = new Map();
+  const grayTextMap = new Map();
+  const hueMap = new Map();
+  const spacingMap = new Map();
+  const charsBySize = new Map();
+  const headingSamples = [];
+
+  for (const element of document.body.querySelectorAll("*")) {
+    // Khung người duyệt của wireframe (thanh công cụ, số khối) không thuộc trang.
+    if (element.closest("svg, script, style, .wf-toolbar, .wf-screens, [data-wf-chrome]") || !isVisible(element)) continue;
+    const style = getComputedStyle(element);
+
+    const ownText = [...element.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.textContent).join("").trim();
+    if (ownText.length > 0) {
+      const fontSize = Math.round(parseFloat(style.fontSize) * 2) / 2;
+      const weight = String(Math.round(parseFloat(style.fontWeight) / 100) * 100);
+      const family = style.fontFamily.split(",")[0].replace(/["']/g, "").trim().toLowerCase();
+      bump(sizeMap, fontSize, describe(element));
+      bump(familyMap, family);
+      bump(weightMap, weight);
+      charsBySize.set(fontSize, (charsBySize.get(fontSize) || 0) + ownText.length);
+      const textColor = readColor(style.color);
+      const { chroma, lightness } = readHue(textColor);
+      // Xám: gom gần nhau (bước 8) để hai mã gần như một không tính thành hai.
+      const snapChannel = (channel) => Math.min(255, Math.round(channel / 8) * 8);
+      // Chữ trắng là chữ trên nền đậm (nút, badge), không phải một tông xám của chữ.
+      if (chroma < 16 && lightness < 0.95) bump(grayTextMap, toHex({ red: snapChannel(textColor.red), green: snapChannel(textColor.green), blue: snapChannel(textColor.blue) }), describe(element));
+      else if (chroma >= 50 && lightness > 0.12 && lightness < 0.92) bump(hueMap, nameHue(readHue(textColor).hue), toHex(textColor));
+      if (/^h[1-4]$/i.test(element.tagName)) headingSamples.push({ fontSize, weight, text: describe(element) });
+    }
+
+    const background = readColor(style.backgroundColor);
+    const backgroundHue = readHue(background);
+    if (background.alpha > 0.5 && backgroundHue.chroma >= 50 && backgroundHue.lightness > 0.12 && backgroundHue.lightness < 0.92) bump(hueMap, nameHue(backgroundHue.hue), toHex(background));
+
+    const spacingValues = [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft, style.marginTop, style.marginBottom];
+    if (/flex|grid/.test(style.display)) spacingValues.push(style.rowGap, style.columnGap);
+    for (const value of new Set(spacingValues)) {
+      const pixels = Math.round(parseFloat(value) * 2) / 2;
+      if (!(pixels > 0) || pixels > 160) continue;
+      bump(spacingMap, pixels, describe(element));
+    }
+  }
+
+  const sizes = [...sizeMap.entries()].sort((first, second) => first[0] - second[0]);
+  const bodySize = Number([...charsBySize.entries()].sort((first, second) => second[1] - first[1])[0]?.[0] || 16);
+  const bodyWeight = [...weightMap.entries()].sort((first, second) => second[1].count - first[1].count)[0]?.[0] || "400";
+  // Hai cỡ cách nhau 1px mà cùng dùng nhiều chỗ: mắt không phân biệt được, thang chữ thành lộn xộn.
+  // App điện thoại: thang chữ iOS vốn bước 1px (11, 12, 13, 15, 16, 17), không tính cặp sát nhau.
+  const isDeviceFrame = Boolean(document.querySelector(".device"));
+  const closeSizePairs = [];
+  for (let i = 1; i < sizes.length && !isDeviceFrame; i++) {
+    const [smallerSize, smallerEntry] = sizes[i - 1];
+    const [largerSize, largerEntry] = sizes[i];
+    if (largerSize - smallerSize <= 1 && smallerEntry.count >= 2 && largerEntry.count >= 2) closeSizePairs.push(`${smallerSize}/${largerSize}`);
+  }
+  const flatHeadings = headingSamples.filter((heading) => heading.fontSize <= bodySize && Number(heading.weight) <= Number(bodyWeight)).slice(0, 3).map((heading) => heading.text);
+  // Thang Tailwind: bội của 4, thêm 1, 2, 6, 10, 14 (0.5, 1.5, 2.5, 3.5). Ngoài đó là khoảng cách lẻ.
+  // Chỉ xét tới 32px: khoảng lớn hơn hay là calc (vùng an toàn, chừa thanh tab), không phải nhịp trong khối.
+  const isOnScale = (pixels) => pixels % 4 === 0 || [1, 2, 6, 10, 14].includes(pixels);
+  const offScaleSpacing = [...spacingMap.entries()].filter(([pixels]) => pixels <= 32 && !isOnScale(pixels)).sort((first, second) => second[1].count - first[1].count);
+  const hues = [...hueMap.entries()].sort((first, second) => second[1].count - first[1].count);
+  const accentHues = hues.filter(([name]) => !statusHues.has(name));
+  const families = [...familyMap.entries()].sort((first, second) => second[1].count - first[1].count);
+  const weights = [...weightMap.keys()].sort();
+  const grays = [...grayTextMap.entries()].sort((first, second) => second[1].count - first[1].count);
+
+  const flags = [];
+  // Thang iOS có khoảng mười cỡ (11 tới 34), cho thêm một; web app gọn thì năm, sáu cỡ.
+  if (sizes.length > (isDeviceFrame ? 11 : 7) || closeSizePairs.length > 0) flags.push(`thang chữ: ${sizes.length} cỡ${closeSizePairs.length > 0 ? `, cặp sát nhau ${closeSizePairs.join(", ")}` : ""}`);
+  if (flatHeadings.length > 0) flags.push(`tiêu đề không nổi hơn chữ thân (${bodySize}px, ${bodyWeight}): ${flatHeadings.join("; ")}`);
+  if (families.length > 2) flags.push(`họ chữ: ${families.length} họ (${families.map(([name]) => name).join(", ")})`);
+  // 400, 500, 600, 700 là bộ thường gặp ở app Tailwind; thêm mức thứ năm mới là lan man.
+  if (weights.length > 4) flags.push(`độ đậm: ${weights.length} mức (${weights.join(", ")})`);
+  if (grays.length > 4) flags.push(`màu chữ xám: ${grays.length} tông (${grays.slice(0, 6).map(([hex]) => hex).join(", ")})`);
+  if (accentHues.length > 2) flags.push(`màu nhấn: ${accentHues.length} nhóm sắc ngoài màu trạng thái (${accentHues.map(([name, entry]) => `${name} ${entry.samples[0]}`).join(", ")})`);
+  if (offScaleSpacing.length >= 3) flags.push(`khoảng cách lẻ ngoài thang: ${offScaleSpacing.length} giá trị (${offScaleSpacing.slice(0, 5).map(([pixels, entry]) => `${pixels}px ×${entry.count}`).join(", ")})`);
+
+  return {
+    bodySize,
+    bodyWeight,
+    sizes: sizes.map(([size, entry]) => ({ size, count: entry.count, samples: entry.samples })),
+    closeSizePairs,
+    flatHeadings,
+    families: families.map(([name, entry]) => ({ name, count: entry.count })),
+    weights,
+    grayTexts: grays.map(([hex, entry]) => ({ hex, count: entry.count, samples: entry.samples })),
+    hues: hues.map(([name, entry]) => ({ name, count: entry.count, sample: entry.samples[0], isStatus: statusHues.has(name) })),
+    spacingValueCount: spacingMap.size,
+    offScaleSpacing: offScaleSpacing.slice(0, 8).map(([pixels, entry]) => ({ pixels, count: entry.count, samples: entry.samples })),
+    flags,
+  };
+}
+
 // Ảnh không tải được: link Unsplash hay avatar bịa `id`, host chưa khai trong `next.config` (SKILL.md `S16`).
 // Chỉ tính ảnh đã tải xong (`complete`), ảnh `loading="lazy"` ngoài màn thì chưa tải, không tính.
 function findBrokenImages() {
@@ -5056,6 +5219,24 @@ function listMustReportItems(results, sweepSteps) {
   }
 
   return [...itemsByKey.entries()].map(([text, widths]) => ({ text, widths }));
+}
+
+// Khối HỆ HÌNH: số đo thang chữ, màu, khoảng cách ở khổ rộng nhất (hệ hình ít đổi theo khổ). Dòng ⚠ là
+// chỗ vượt mốc: vào khối "Lỗi nhìn thấy" của U2, hạng Lệch hệ hay Gu theo review.md, không phải mã P.
+function formatVisualSystem(results) {
+  const result = [...results].filter((item) => item.visualSystem).sort((first, second) => second.width - first.width)[0];
+  if (!result) return "";
+  const system = result.visualSystem;
+  const lines = [`\n# Hệ hình (${result.width}px): số đo cho khối "Lỗi nhìn thấy", không phải mã P`];
+  lines.push(`Cỡ chữ: ${system.sizes.length} cỡ (${system.sizes.map((item) => `${item.size}×${item.count}`).join(", ")}), chữ thân ${system.bodySize}px ${system.bodyWeight}`);
+  lines.push(`Họ chữ: ${system.families.map((item) => `${item.name} ×${item.count}`).join(", ")}. Độ đậm: ${system.weights.join(", ")}`);
+  lines.push(`Màu chữ xám: ${system.grayTexts.length} tông (${system.grayTexts.slice(0, 8).map((item) => `${item.hex} ×${item.count}`).join(", ")})`);
+  lines.push(`Nhóm sắc: ${system.hues.length === 0 ? "không có" : system.hues.map((item) => `${item.name}${item.isStatus ? " (trạng thái)" : ""} ${item.sample} ×${item.count}`).join(", ")}`);
+  lines.push(`Khoảng cách: ${system.spacingValueCount} giá trị, lẻ ngoài thang ${system.offScaleSpacing.length}${system.offScaleSpacing.length > 0 ? ` (${system.offScaleSpacing.map((item) => `${item.pixels}px ×${item.count}: ${item.samples[0]}`).join("; ")})` : ""}`);
+  if (system.flags.length === 0) lines.push("Không mục nào vượt mốc.");
+  for (const flag of system.flags) lines.push(`⚠ ${flag}`);
+
+  return lines.join("\n");
 }
 
 function formatMustReportList(items, step) {
@@ -5904,6 +6085,7 @@ async function main() {
   if (wireframeComparisons.length > 0) console.log(formatWireframeReport(wireframeComparisons));
   if (options.isMobileApp) console.log(formatMobileReport(mobileScreens));
   const mustReportItems = [...listMustReportItems(results, sweepSteps), ...listWireframeMustReportItems(wireframeComparisons), ...listMobileMustReportItems(mobileScreens)];
+  console.log(formatVisualSystem(results));
   console.log(formatMustReportList(mustReportItems, options.sweep?.step ?? 20));
   console.log(formatNextRoundHint(results, options));
   console.log(`\nChi tiết: ${join(options.out, "report.json")}`);
