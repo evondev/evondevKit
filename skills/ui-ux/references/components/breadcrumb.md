@@ -9,6 +9,12 @@ vùng nội dung"). Không bao giờ cả hai.
 - **Trang nằm sâu hơn mục sidebar đang sáng**: chi tiết bản ghi, form tạo, trang con của một
   bản ghi. Trang danh sách cấp một thì mục sidebar đã nói đủ, không đường dẫn; tên trang trên
   thanh header là `<h1>`.
+- **Mỗi mục là một trang có thật, bấm tới được.** Tên nhóm sidebar, tên app, tên khu vực không có
+  trang riêng ("Finance", "Quản lý", "Workspace") không phải cấp cha: không đặt chúng làm đường
+  dẫn, kể cả làm chữ trơn. Bỏ hết các mục như vậy mà không còn cấp cha nào thì **không có đường
+  dẫn**; thanh header để trống bên trái hay đặt tên trang. Màn cũ có "Finance › Overview" trên
+  trang cấp một thì bỏ cả dòng, đừng cắt còn một mục "Finance": một mục đứng trơ trông như đường
+  dẫn gãy, bấm vào cũng không đi đâu.
 - **Không dùng cho luồng nhiều bước** (đó là thanh các bước, `../layouts/form.md`) và **không
   phải lịch sử duyệt**: đường dẫn ghi cây trang, vào từ đâu cũng ra một dòng như nhau.
 

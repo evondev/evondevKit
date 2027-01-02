@@ -138,7 +138,13 @@ Nhóm người, danh sách thành viên, "3 người đang xem":
 ```
 
 - **`ring-2 ring-surface`** thay cho viền màu khi chồng — vòng trắng cắt rời từng avatar khỏi cái sau nó. Không có vòng này thì các hình tròn dính thành một cục.
-- Chồng `-space-x-2` với cỡ `size-10`. Chồng sâu hơn thì chữ cái bị che.
+- **Độ lấn theo cỡ avatar và số chữ, không giữ `-space-x-2` cho mọi cỡ.** Phần bị lấn cộng vòng
+  2px không được chạm vùng chữ: lấn tối đa `(đường kính − bề rộng chữ) / 2 − 2px`. Một chữ thì
+  `size-10` và `size-8` lấn `-space-x-2`, `size-7` lấn `-space-x-1.5`. Hai chữ (app tiếng Anh,
+  `JD`) rộng gần gấp đôi: `size-10` `text-sm` lấn `-space-x-2`, `size-8` `text-xs` lấn
+  `-space-x-1.5`, `size-7` lấn `-space-x-1`. Chồng sâu hơn thì "JL" còn "J", "KP" còn "K", người
+  xem tưởng chữ lỗi. Nhỏ hơn `size-7` thì không đặt chữ cái, chỉ màu hay ảnh. Soi ảnh nhóm avatar
+  ở 100% trước khi giao: chữ nào bị vòng của avatar sau cắt là lấn sâu quá.
 - Quá 4 người thì hiện 3 cái rồi một ô `+5` cùng cỡ, nền `--background`, chữ `--muted`.
 
 ---

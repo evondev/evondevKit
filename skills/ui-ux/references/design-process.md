@@ -121,11 +121,19 @@ nào, và người duyệt không có gì để chấm phương án hơn kém. S
   tự sửa"*.
 - **Trang lỗi** `$TMPDIR/evon-design/loi-hien-tai.html`: ba phần như bảng, mỗi dòng bảng một khối,
   số và câu lỗi làm tiêu đề, ảnh chụp có khoanh đúng chỗ lỗi (chèn `outline` đỏ bằng
-  `page.addStyleTag` trước khi chụp), chú thích một dòng. Khối phần 3 khoanh các phần tử mẫu probe
+  `page.addStyleTag` trước khi chụp), chú thích một dòng. **Khung ảnh theo hình vùng lỗi, không để
+  khối trống nửa:** lỗi nằm trong một dải hẹp (sidebar, một cột, một hàng nút) thì hoặc chụp rộng ra
+  lấy cả phần nội dung bên cạnh làm ngữ cảnh, hoặc đặt ảnh hẹp bên trái và chú thích bên phải cùng
+  hàng; không đặt một ảnh rộng 270px một mình trong khối rộng 950px. Dải ngang (topbar, hàng tab)
+  thì cắt thấp, không kéo thêm cả màn bên dưới. Khối phần 3 khoanh các phần tử mẫu probe
   ghi (`samples` trong `visualSystem` của `report.json`) và kèm một dải số đo vẽ bằng HTML: thang
   chữ thì mỗi cỡ một dòng chữ mẫu đúng cỡ, ghi px và số chỗ dùng; màu thì mỗi tông một ô màu có mã
   và số chỗ; khoảng cách thì giá trị lẻ cạnh giá trị thang gần nhất. Người xem thấy ngay 12 và 13px
-  gần như một, không phải đọc số. Server tĩnh, link bấm được và thử link trước khi gửi như `V5`.
+  gần như một, không phải đọc số. **Chữ mẫu là chữ đang có trên màn, đúng ngôn ngữ của app**: lấy
+  chính dòng đang dùng cỡ đó (`samples`), hay một tên mục có thật (*"Electric Bill $128.00"*). App
+  tiếng Anh thì không viết câu mẫu tiếng Việt, app tiếng Việt thì ngược lại; tin và chú thích vẫn
+  theo tiếng người dùng. Câu tự đặt thì người xem không nhận ra chỗ đó trên màn của họ.
+  Server tĩnh, link bấm được và thử link trước khi gửi như `V5`.
   Môi trường có công cụ đăng trang thì đăng thêm, link local vẫn gửi.
 - **Lối dựng luôn** (đầu file): vẫn soi, không gửi, không dừng; bảng đi vào tin giao làm khung
   cho phần trước và sau.
@@ -263,8 +271,12 @@ không mở. Lối dựng luôn không đọc cả file: màu nhấn và bộ m�
 - Không tự thêm tính năng ngoài `U2` (chat, thông báo, đánh giá) cho "đủ bộ".
 - **Không đổi dữ liệu của màn đã có** ⚑, ở wireframe, bản dựng và cả lối dựng luôn. Mục nào đang
   hiện thì giữ đúng tên, số tiền, số đếm, ngày, danh mục, trạng thái. Không thay mục này bằng mục
-  khác, không dời ngày, không làm tròn hay "sửa cho đẹp" con số. Cần ca dài, ca trống, ca quá hạn
-  mà dữ liệu cũ không có thì **thêm** mục, không sửa mục cũ. Số hay trường app chưa có (còn tiêu
+  khác, không dời ngày, không làm tròn hay "sửa cho đẹp" con số. Trạng thái **Có dữ liệu** là đúng
+  dữ liệu cũ, **không thêm mục nào vào đó**: một mục thêm làm lệch các tổng và số đếm đang hiện
+  (thêm một giao dịch −$212.40 trong tháng mà tổng chi vẫn $3,920, "Spending 18" vẫn 18), người xem
+  hỏi mục đó từ đâu ra. Cần thử ca dài, nhiều mục thì đặt ở một giá trị riêng của nút Trạng thái
+  (`wireframe.md`, *"Chữ dài"*), dữ liệu cũ cộng mục thử, tổng tính lại theo. Cần ca quá hạn thì
+  chọn mốc "bây giờ" sao cho dữ liệu cũ tự có mục quá hạn, không thêm mục. Số hay trường app chưa có (còn tiêu
   được bao nhiêu khi chưa có ngân sách, tỉ lệ tự tính) và nút hành động mới (đánh dấu đã trả, gửi
   nhắc) được vẽ nếu `U2` cần, nhưng phải gắn nhãn *"Mới · cần dữ liệu X"* hay *"Mới · logic do bạn
   nối"* trên khối, và vào mục **Cần bạn nối** lúc giao (`N10`). Đổi dữ liệu thì người xem không

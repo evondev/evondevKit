@@ -136,7 +136,11 @@ không mở file này.
   còn lại là mắt.
 - **Đủ bốn trạng thái của `I19`**: có dữ liệu, đang tải, rỗng, lỗi, chuyển bằng nút Trạng thái.
   Màn rỗng có câu và nút của `components/empty-state.md`, đang tải là khung chờ đúng hình dòng
-  thật. Người dùng góp ý màn rỗng từ lúc wireframe, không đợi dựng xong mới thấy.
+  thật. Người dùng góp ý màn rỗng từ lúc wireframe, không đợi dựng xong mới thấy. Màn đã có UI
+  thêm giá trị thứ năm **Chữ dài**: dữ liệu cũ cộng vài mục thử tên dài nhất, số tiền lớn nhất, danh
+  sách dài nhất, tổng và số đếm tính lại theo. Mục thử chỉ ở đây, không ở Có dữ liệu (`U5` của
+  `design-process.md`). Tên thử là tên có thật của loại dữ liệu đó (tên cửa hàng, tên công ty dài
+  thật), không nối thêm câu mô tả cho dài.
 - **Wireframe có đủ trạng thái như bản thật**: một mục đang chọn đánh dấu `aria-current` (hay
   `aria-selected`), có nền rê. Wireframe tĩnh không có rê thì không ai thấy
   "rê trùng nền đang chọn" cho tới khi đã dựng xong.
@@ -406,7 +410,7 @@ không mở file này.
     <span class="wf-set" data-wf-param="nav"><a data-value="menu">☰ Menu</a><a data-value="duoi">Thanh dưới</a></span>
     <details class="wf-menu">
       <summary><span>Trạng thái:</span><b data-wf-current="tt"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="wf-popover" data-wf-param="tt"><a data-value="du-lieu">Có dữ liệu</a><a data-value="dang-tai">Đang tải</a><a data-value="rong">Rỗng</a><a data-value="loi">Lỗi</a></div>
+      <div class="wf-popover" data-wf-param="tt"><a data-value="du-lieu">Có dữ liệu</a><a data-value="dang-tai">Đang tải</a><a data-value="rong">Rỗng</a><a data-value="loi">Lỗi</a><!-- màn đã có UI thêm: --><a data-value="chu-dai">Chữ dài</a></div>
     </details>
   </nav>
   <details class="wf-reason" data-wf-reason>
